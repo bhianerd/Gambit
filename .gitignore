@@ -1,0 +1,11 @@
+build/
+.derived/
+.DS_Store
+xcuserdata/
+*.xcuserstate
+.vercel/
+*.p8
+*.mobileprovision
+*.ipa
+
+__pycache__/

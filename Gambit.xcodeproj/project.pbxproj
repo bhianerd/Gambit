@@ -1,0 +1,566 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		07122DD6DB436B8C492464BF /* PrizeMotion108.gif in Resources */ = {isa = PBXBuildFile; fileRef = 45F2B0572E167B68147DB04D /* PrizeMotion108.gif */; };
+		09D81EC19C199E82B33B08AB /* PrizeMotion94.gif in Resources */ = {isa = PBXBuildFile; fileRef = 26C83EBCC4F93955E1279EF0 /* PrizeMotion94.gif */; };
+		11F0387E3C47F42388244537 /* Duel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF9311EF28F30F7D93D1244B /* Duel.swift */; };
+		177958EFD508CA3C88067185 /* Board.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0848DD9CC81A72333BA85D2C /* Board.swift */; };
+		1AE47B6CC59E1BB1896E2FB6 /* PrizeMotion104.gif in Resources */ = {isa = PBXBuildFile; fileRef = 4B848BDBE92F273986BCE8B9 /* PrizeMotion104.gif */; };
+		1BFF2B78277F9502F3B35CA8 /* PrizeMotion109.gif in Resources */ = {isa = PBXBuildFile; fileRef = ACFBEF55A8664D5A502B9928 /* PrizeMotion109.gif */; };
+		2E5DDCC23358AE4AFD3DE364 /* PrizeMotion105.gif in Resources */ = {isa = PBXBuildFile; fileRef = 4B3B3E514D2A70AEE7F5427D /* PrizeMotion105.gif */; };
+		3B25A559BBDDB4BAEA108696 /* Tactics.json in Resources */ = {isa = PBXBuildFile; fileRef = 25A1E8FFE7BF20000A95110C /* Tactics.json */; };
+		3CCABA2BFFE1155761240609 /* PrizeMotion95.gif in Resources */ = {isa = PBXBuildFile; fileRef = A47407FC76EB4A933014AC72 /* PrizeMotion95.gif */; };
+		46529498B7C478DF0B4ADB7E /* PrizeMotion102.gif in Resources */ = {isa = PBXBuildFile; fileRef = 888B9D69FDBD67F2224A39DF /* PrizeMotion102.gif */; };
+		478507167EF6C0EEF813CF98 /* GambitMessages.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3B3B4CF679288B0F225AD630 /* GambitMessages.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		4DED88DFBA44C38DACF44CD6 /* PrizeMotion107.gif in Resources */ = {isa = PBXBuildFile; fileRef = 75B6E4D31AC56B34B9E9BA04 /* PrizeMotion107.gif */; };
+		4E01B38E99DB936E4CC4F028 /* PrizeMotion7.gif in Resources */ = {isa = PBXBuildFile; fileRef = 87DB0E49275B08FA4C4D3261 /* PrizeMotion7.gif */; };
+		5190FF83300148503878C067 /* PrizeMotion91.gif in Resources */ = {isa = PBXBuildFile; fileRef = 612E4E41CE0FFC58C3A1B3BB /* PrizeMotion91.gif */; };
+		5801AE3DE747EA0E605FF463 /* PrizeMotion98.gif in Resources */ = {isa = PBXBuildFile; fileRef = 921DB421CA82B0725D4A01B8 /* PrizeMotion98.gif */; };
+		5A712F0CD6458C765DE435C3 /* PrizeMotion93.gif in Resources */ = {isa = PBXBuildFile; fileRef = B1E797111B6C050729C49503 /* PrizeMotion93.gif */; };
+		6196DABF8885A0BBF4227DF4 /* PrizeMotion113.gif in Resources */ = {isa = PBXBuildFile; fileRef = 35B533067EDD2AC795327EE0 /* PrizeMotion113.gif */; };
+		752374088CA7BF299632D134 /* WeeklyPrizes.swift in Sources */ = {isa = PBXBuildFile; fileRef = C065EF969F7E7098FD6EB7E6 /* WeeklyPrizes.swift */; };
+		7E8659424ABE36D28217D993 /* PrizeMotion101.gif in Resources */ = {isa = PBXBuildFile; fileRef = EE5982CAEA5CAF93125753B9 /* PrizeMotion101.gif */; };
+		7E9DAB338433F95DB2C456F4 /* PrizeMotion110.gif in Resources */ = {isa = PBXBuildFile; fileRef = 9553919AA69EADBDBC0D57E5 /* PrizeMotion110.gif */; };
+		89947FE427BDFDE99D06ACD0 /* PrizeMotion114.gif in Resources */ = {isa = PBXBuildFile; fileRef = FFC56B8DEE4635FE7C0A65E7 /* PrizeMotion114.gif */; };
+		8C5354416DBFED982A605B35 /* Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20AC531FE0A385FD17649A3 /* Home.swift */; };
+		8D5EBACC474F6DA3F5AD109C /* PrizeMotion92.gif in Resources */ = {isa = PBXBuildFile; fileRef = 81C6B8E8345109C27C925685 /* PrizeMotion92.gif */; };
+		8E8C1C4231F5D108CA651FF9 /* Position.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94DFB7A47A8507D805AA8EAB /* Position.swift */; };
+		8FF10ABE364074F142B98341 /* MessagesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAC7FDAE78EB9577BEC9FA07 /* MessagesViewController.swift */; };
+		95F01FB8C47F359A553720B0 /* PrizeMotion100.gif in Resources */ = {isa = PBXBuildFile; fileRef = 7D85DECFF65C0EF039C0EAC3 /* PrizeMotion100.gif */; };
+		A1674C84EA61814B00B8D09A /* PrizeMotion106.gif in Resources */ = {isa = PBXBuildFile; fileRef = C7747BEB119F9BB6ADF938F7 /* PrizeMotion106.gif */; };
+		ACA291A3E7229DC065651D07 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6FD945F15A89E459C99F4A8F /* Assets.xcassets */; };
+		BD7E1930F4562352B0923678 /* PrizeMotion96.gif in Resources */ = {isa = PBXBuildFile; fileRef = 0333C37CC4A55010381C384D /* PrizeMotion96.gif */; };
+		D5C99E69C5E5DE5ED2037F0B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EBAB7C33264F51CE0C2D3026 /* Assets.xcassets */; };
+		DC28FA727B3DDBE1B79C65BA /* PrizeMotion97.gif in Resources */ = {isa = PBXBuildFile; fileRef = 6C3E0A5B6BFF89A8D1F8E286 /* PrizeMotion97.gif */; };
+		E35A9DE56F313830E5BE3778 /* ChessPiece.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E8DC27698C96EA1B15E35A2 /* ChessPiece.swift */; };
+		E3B031BBDD0ADCDD77DB3644 /* PrizeMotion99.gif in Resources */ = {isa = PBXBuildFile; fileRef = 7CC306E9786278A2EA77DE2E /* PrizeMotion99.gif */; };
+		E4A3AF981964D0644E9CDD62 /* Surface.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECD39DC612D88C7425EBC147 /* Surface.swift */; };
+		E88BB8499558E55128EC44D8 /* PrizeMotion111.gif in Resources */ = {isa = PBXBuildFile; fileRef = 6E4DD670F0209A1B9765F513 /* PrizeMotion111.gif */; };
+		F1951596A5352A469E38CFD7 /* PrizeMotion112.gif in Resources */ = {isa = PBXBuildFile; fileRef = 1CD99842FA4E06026B1F29BB /* PrizeMotion112.gif */; };
+		F2E1A3E80103F5CCBA0EAF1D /* PrizeMotion103.gif in Resources */ = {isa = PBXBuildFile; fileRef = 102F8FD7CDB8AEE23AD4A004 /* PrizeMotion103.gif */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D6522369ECBB228895EC6422 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E6EB06FE867D223D8331DD66 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D21E1B8F56F88AB3BE4CD2A2;
+			remoteInfo = GambitMessages;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		1A175AAD8C44A380C8C8E7D1 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				478507167EF6C0EEF813CF98 /* GambitMessages.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0333C37CC4A55010381C384D /* PrizeMotion96.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion96.gif; sourceTree = "<group>"; };
+		0848DD9CC81A72333BA85D2C /* Board.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Board.swift; sourceTree = "<group>"; };
+		102F8FD7CDB8AEE23AD4A004 /* PrizeMotion103.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion103.gif; sourceTree = "<group>"; };
+		1CD99842FA4E06026B1F29BB /* PrizeMotion112.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion112.gif; sourceTree = "<group>"; };
+		25A1E8FFE7BF20000A95110C /* Tactics.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Tactics.json; sourceTree = "<group>"; };
+		26C83EBCC4F93955E1279EF0 /* PrizeMotion94.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion94.gif; sourceTree = "<group>"; };
+		35B533067EDD2AC795327EE0 /* PrizeMotion113.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion113.gif; sourceTree = "<group>"; };
+		3B3B4CF679288B0F225AD630 /* GambitMessages.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = GambitMessages.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		4567A438266F68D86C10E7C5 /* Gambit.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Gambit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		45BB904FD939010867E1803F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		45F2B0572E167B68147DB04D /* PrizeMotion108.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion108.gif; sourceTree = "<group>"; };
+		4B3B3E514D2A70AEE7F5427D /* PrizeMotion105.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion105.gif; sourceTree = "<group>"; };
+		4B848BDBE92F273986BCE8B9 /* PrizeMotion104.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion104.gif; sourceTree = "<group>"; };
+		612E4E41CE0FFC58C3A1B3BB /* PrizeMotion91.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion91.gif; sourceTree = "<group>"; };
+		6C3E0A5B6BFF89A8D1F8E286 /* PrizeMotion97.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion97.gif; sourceTree = "<group>"; };
+		6E4DD670F0209A1B9765F513 /* PrizeMotion111.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion111.gif; sourceTree = "<group>"; };
+		6FD945F15A89E459C99F4A8F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		75B6E4D31AC56B34B9E9BA04 /* PrizeMotion107.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion107.gif; sourceTree = "<group>"; };
+		7CC306E9786278A2EA77DE2E /* PrizeMotion99.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion99.gif; sourceTree = "<group>"; };
+		7D85DECFF65C0EF039C0EAC3 /* PrizeMotion100.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion100.gif; sourceTree = "<group>"; };
+		7E8DC27698C96EA1B15E35A2 /* ChessPiece.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChessPiece.swift; sourceTree = "<group>"; };
+		81C6B8E8345109C27C925685 /* PrizeMotion92.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion92.gif; sourceTree = "<group>"; };
+		87DB0E49275B08FA4C4D3261 /* PrizeMotion7.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion7.gif; sourceTree = "<group>"; };
+		888B9D69FDBD67F2224A39DF /* PrizeMotion102.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion102.gif; sourceTree = "<group>"; };
+		921DB421CA82B0725D4A01B8 /* PrizeMotion98.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion98.gif; sourceTree = "<group>"; };
+		94DFB7A47A8507D805AA8EAB /* Position.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Position.swift; sourceTree = "<group>"; };
+		9553919AA69EADBDBC0D57E5 /* PrizeMotion110.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion110.gif; sourceTree = "<group>"; };
+		A47407FC76EB4A933014AC72 /* PrizeMotion95.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion95.gif; sourceTree = "<group>"; };
+		ACFBEF55A8664D5A502B9928 /* PrizeMotion109.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion109.gif; sourceTree = "<group>"; };
+		B1E797111B6C050729C49503 /* PrizeMotion93.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion93.gif; sourceTree = "<group>"; };
+		C065EF969F7E7098FD6EB7E6 /* WeeklyPrizes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyPrizes.swift; sourceTree = "<group>"; };
+		C7747BEB119F9BB6ADF938F7 /* PrizeMotion106.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion106.gif; sourceTree = "<group>"; };
+		CF9311EF28F30F7D93D1244B /* Duel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Duel.swift; sourceTree = "<group>"; };
+		EA9062FD336116B5DA32F95F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		EBAB7C33264F51CE0C2D3026 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		ECD39DC612D88C7425EBC147 /* Surface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Surface.swift; sourceTree = "<group>"; };
+		EE5982CAEA5CAF93125753B9 /* PrizeMotion101.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion101.gif; sourceTree = "<group>"; };
+		F20AC531FE0A385FD17649A3 /* Home.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Home.swift; sourceTree = "<group>"; };
+		FAC7FDAE78EB9577BEC9FA07 /* MessagesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagesViewController.swift; sourceTree = "<group>"; };
+		FFC56B8DEE4635FE7C0A65E7 /* PrizeMotion114.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = PrizeMotion114.gif; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		01762478B2FE6C45E702F840 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4567A438266F68D86C10E7C5 /* Gambit.app */,
+				3B3B4CF679288B0F225AD630 /* GambitMessages.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		34B351B0A17E59CAF8313B5F /* App */ = {
+			isa = PBXGroup;
+			children = (
+				6FD945F15A89E459C99F4A8F /* Assets.xcassets */,
+				45BB904FD939010867E1803F /* Info.plist */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		5E2BED0AECD3F4321F054952 /* PrizeMotion */ = {
+			isa = PBXGroup;
+			children = (
+				87DB0E49275B08FA4C4D3261 /* PrizeMotion7.gif */,
+				612E4E41CE0FFC58C3A1B3BB /* PrizeMotion91.gif */,
+				81C6B8E8345109C27C925685 /* PrizeMotion92.gif */,
+				B1E797111B6C050729C49503 /* PrizeMotion93.gif */,
+				26C83EBCC4F93955E1279EF0 /* PrizeMotion94.gif */,
+				A47407FC76EB4A933014AC72 /* PrizeMotion95.gif */,
+				0333C37CC4A55010381C384D /* PrizeMotion96.gif */,
+				6C3E0A5B6BFF89A8D1F8E286 /* PrizeMotion97.gif */,
+				921DB421CA82B0725D4A01B8 /* PrizeMotion98.gif */,
+				7CC306E9786278A2EA77DE2E /* PrizeMotion99.gif */,
+				7D85DECFF65C0EF039C0EAC3 /* PrizeMotion100.gif */,
+				EE5982CAEA5CAF93125753B9 /* PrizeMotion101.gif */,
+				888B9D69FDBD67F2224A39DF /* PrizeMotion102.gif */,
+				102F8FD7CDB8AEE23AD4A004 /* PrizeMotion103.gif */,
+				4B848BDBE92F273986BCE8B9 /* PrizeMotion104.gif */,
+				4B3B3E514D2A70AEE7F5427D /* PrizeMotion105.gif */,
+				C7747BEB119F9BB6ADF938F7 /* PrizeMotion106.gif */,
+				75B6E4D31AC56B34B9E9BA04 /* PrizeMotion107.gif */,
+				45F2B0572E167B68147DB04D /* PrizeMotion108.gif */,
+				ACFBEF55A8664D5A502B9928 /* PrizeMotion109.gif */,
+				9553919AA69EADBDBC0D57E5 /* PrizeMotion110.gif */,
+				6E4DD670F0209A1B9765F513 /* PrizeMotion111.gif */,
+				1CD99842FA4E06026B1F29BB /* PrizeMotion112.gif */,
+				35B533067EDD2AC795327EE0 /* PrizeMotion113.gif */,
+				FFC56B8DEE4635FE7C0A65E7 /* PrizeMotion114.gif */,
+			);
+			path = PrizeMotion;
+			sourceTree = "<group>";
+		};
+		7D3EB7ADB79AEFCD65351886 /* MessagesExtension */ = {
+			isa = PBXGroup;
+			children = (
+				EBAB7C33264F51CE0C2D3026 /* Assets.xcassets */,
+				0848DD9CC81A72333BA85D2C /* Board.swift */,
+				7E8DC27698C96EA1B15E35A2 /* ChessPiece.swift */,
+				CF9311EF28F30F7D93D1244B /* Duel.swift */,
+				F20AC531FE0A385FD17649A3 /* Home.swift */,
+				EA9062FD336116B5DA32F95F /* Info.plist */,
+				FAC7FDAE78EB9577BEC9FA07 /* MessagesViewController.swift */,
+				94DFB7A47A8507D805AA8EAB /* Position.swift */,
+				ECD39DC612D88C7425EBC147 /* Surface.swift */,
+				25A1E8FFE7BF20000A95110C /* Tactics.json */,
+				C065EF969F7E7098FD6EB7E6 /* WeeklyPrizes.swift */,
+				5E2BED0AECD3F4321F054952 /* PrizeMotion */,
+			);
+			path = MessagesExtension;
+			sourceTree = "<group>";
+		};
+		AA71749F18F8D5D97CA88216 = {
+			isa = PBXGroup;
+			children = (
+				34B351B0A17E59CAF8313B5F /* App */,
+				7D3EB7ADB79AEFCD65351886 /* MessagesExtension */,
+				01762478B2FE6C45E702F840 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B2FD22C3AF81A9F2CEE6D3AA /* Gambit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0742AC3919E477387A858725 /* Build configuration list for PBXNativeTarget "Gambit" */;
+			buildPhases = (
+				576DBCEAB05B2D8B4EAFEB9D /* Resources */,
+				1A175AAD8C44A380C8C8E7D1 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				177DF18117B4E57B41F10091 /* PBXTargetDependency */,
+			);
+			name = Gambit;
+			packageProductDependencies = (
+			);
+			productName = Gambit;
+			productReference = 4567A438266F68D86C10E7C5 /* Gambit.app */;
+			productType = "com.apple.product-type.application.messages";
+		};
+		D21E1B8F56F88AB3BE4CD2A2 /* GambitMessages */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C9C6415681E5416F1BEF65D5 /* Build configuration list for PBXNativeTarget "GambitMessages" */;
+			buildPhases = (
+				0D74D96AB3EE8EB49D907334 /* Sources */,
+				81EBB56917D0A027FDC75BD9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GambitMessages;
+			packageProductDependencies = (
+			);
+			productName = GambitMessages;
+			productReference = 3B3B4CF679288B0F225AD630 /* GambitMessages.appex */;
+			productType = "com.apple.product-type.app-extension.messages";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E6EB06FE867D223D8331DD66 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					B2FD22C3AF81A9F2CEE6D3AA = {
+						DevelopmentTeam = KDH8H294B2;
+						ProvisioningStyle = Automatic;
+					};
+					D21E1B8F56F88AB3BE4CD2A2 = {
+						DevelopmentTeam = KDH8H294B2;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 40AC60292F618156BC820A94 /* Build configuration list for PBXProject "Gambit" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = AA71749F18F8D5D97CA88216;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 01762478B2FE6C45E702F840 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B2FD22C3AF81A9F2CEE6D3AA /* Gambit */,
+				D21E1B8F56F88AB3BE4CD2A2 /* GambitMessages */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		576DBCEAB05B2D8B4EAFEB9D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ACA291A3E7229DC065651D07 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		81EBB56917D0A027FDC75BD9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D5C99E69C5E5DE5ED2037F0B /* Assets.xcassets in Resources */,
+				95F01FB8C47F359A553720B0 /* PrizeMotion100.gif in Resources */,
+				7E8659424ABE36D28217D993 /* PrizeMotion101.gif in Resources */,
+				46529498B7C478DF0B4ADB7E /* PrizeMotion102.gif in Resources */,
+				F2E1A3E80103F5CCBA0EAF1D /* PrizeMotion103.gif in Resources */,
+				1AE47B6CC59E1BB1896E2FB6 /* PrizeMotion104.gif in Resources */,
+				2E5DDCC23358AE4AFD3DE364 /* PrizeMotion105.gif in Resources */,
+				A1674C84EA61814B00B8D09A /* PrizeMotion106.gif in Resources */,
+				4DED88DFBA44C38DACF44CD6 /* PrizeMotion107.gif in Resources */,
+				07122DD6DB436B8C492464BF /* PrizeMotion108.gif in Resources */,
+				1BFF2B78277F9502F3B35CA8 /* PrizeMotion109.gif in Resources */,
+				7E9DAB338433F95DB2C456F4 /* PrizeMotion110.gif in Resources */,
+				E88BB8499558E55128EC44D8 /* PrizeMotion111.gif in Resources */,
+				F1951596A5352A469E38CFD7 /* PrizeMotion112.gif in Resources */,
+				6196DABF8885A0BBF4227DF4 /* PrizeMotion113.gif in Resources */,
+				89947FE427BDFDE99D06ACD0 /* PrizeMotion114.gif in Resources */,
+				4E01B38E99DB936E4CC4F028 /* PrizeMotion7.gif in Resources */,
+				5190FF83300148503878C067 /* PrizeMotion91.gif in Resources */,
+				8D5EBACC474F6DA3F5AD109C /* PrizeMotion92.gif in Resources */,
+				5A712F0CD6458C765DE435C3 /* PrizeMotion93.gif in Resources */,
+				09D81EC19C199E82B33B08AB /* PrizeMotion94.gif in Resources */,
+				3CCABA2BFFE1155761240609 /* PrizeMotion95.gif in Resources */,
+				BD7E1930F4562352B0923678 /* PrizeMotion96.gif in Resources */,
+				DC28FA727B3DDBE1B79C65BA /* PrizeMotion97.gif in Resources */,
+				5801AE3DE747EA0E605FF463 /* PrizeMotion98.gif in Resources */,
+				E3B031BBDD0ADCDD77DB3644 /* PrizeMotion99.gif in Resources */,
+				3B25A559BBDDB4BAEA108696 /* Tactics.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0D74D96AB3EE8EB49D907334 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				177958EFD508CA3C88067185 /* Board.swift in Sources */,
+				E35A9DE56F313830E5BE3778 /* ChessPiece.swift in Sources */,
+				11F0387E3C47F42388244537 /* Duel.swift in Sources */,
+				8C5354416DBFED982A605B35 /* Home.swift in Sources */,
+				8FF10ABE364074F142B98341 /* MessagesViewController.swift in Sources */,
+				8E8C1C4231F5D108CA651FF9 /* Position.swift in Sources */,
+				E4A3AF981964D0644E9CDD62 /* Surface.swift in Sources */,
+				752374088CA7BF299632D134 /* WeeklyPrizes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		177DF18117B4E57B41F10091 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D21E1B8F56F88AB3BE4CD2A2 /* GambitMessages */;
+			targetProxy = D6522369ECBB228895EC6422 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		12FF3B235C33B5175B507262 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 9;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.5.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		957FC31193094BBC9165929A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 9;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.5.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		B1A23E7512D9734F9C9A09B4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
+				INFOPLIST_FILE = MessagesExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bhianerd.gambit.messages;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C0E7B891042AB42DF30D4902 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
+				INFOPLIST_FILE = MessagesExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bhianerd.gambit.messages;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CE3EA767C4DE2AA594E621E6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bhianerd.gambit;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F9ADD85CD3767468F9D409B1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bhianerd.gambit;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0742AC3919E477387A858725 /* Build configuration list for PBXNativeTarget "Gambit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F9ADD85CD3767468F9D409B1 /* Debug */,
+				CE3EA767C4DE2AA594E621E6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		40AC60292F618156BC820A94 /* Build configuration list for PBXProject "Gambit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				12FF3B235C33B5175B507262 /* Debug */,
+				957FC31193094BBC9165929A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C9C6415681E5416F1BEF65D5 /* Build configuration list for PBXNativeTarget "GambitMessages" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0E7B891042AB42DF30D4902 /* Debug */,
+				B1A23E7512D9734F9C9A09B4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E6EB06FE867D223D8331DD66 /* Project object */;
+}

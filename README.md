@@ -12,7 +12,7 @@ Standalone iMessage extension for iOS 17+. Open Gambit.xcodeproj and select the 
 
 Daily puzzles use Chicago time and repeat after 730 days. One scored set per device per day, shared across chats. Standings are per conversation. Each puzzle uses a fixed Lichess difficulty rating and a K-factor of 32 against the current player rating, rounded after each puzzle. Gambit ratings start at 1,000 and are separate from online chess accounts.
 
-Each finished set banks one weekly point per solve, even solo. Most points takes the title when scores reset Monday at midnight Central. Only paired days affect daily wins (more solves wins) and duel Elo (both start Monday at the lower closing rating). Ties award no win or title. Late cards recalculate standings. Weeks with no results are skipped.
+Each finished set banks one weekly point per solve, even solo. Most points takes the title when scores reset Saturday at midnight Central, after Friday’s games. Only paired days affect daily wins (more solves wins) and duel Elo (both start Saturday at the lower closing rating). Ties award no win or title. Late cards recalculate standings. Weeks with no results are skipped.
 
 No server or account. Cards include up to 900 days of that sender's result masks for this conversation. Blind results are hidden by the interface only. Records are stored locally. Removing the extension can lose progress. The game assumes honest friends, matching clocks and matching puzzle banks.
 
