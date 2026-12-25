@@ -129,15 +129,15 @@ private struct FoilPrize: View {
                     let rare = finish == "Silver"
                     LinearGradient(colors:colors, startPoint:UnitPoint(x:center-0.35,y:0.36),
                                    endPoint:UnitPoint(x:center+0.35,y:0.65))
-                        .opacity(finish == "Satin" ? 0.035 : 0.12 + abs(tilt.width)/420)
+                        .opacity(finish == "Satin" ? 0.035 : 0.12 + Double(abs(tilt.width))/420)
                         .blendMode(.screen)
                         .frame(width:rare ? w*0.85 : w*0.96, height:rare ? h*0.37 : h*0.96)
                         .clipShape(RoundedRectangle(cornerRadius:rare ? 1 : 15))
                         .position(x:w*0.5,y:h*(rare ? 0.345 : 0.50))
                 }.allowsHitTesting(false)
             }
-            .rotation3DEffect(.degrees(reduce ? 0 : tilt.width/6),axis:(x:0,y:1,z:0))
-            .rotation3DEffect(.degrees(reduce ? 0 : -tilt.height/8),axis:(x:1,y:0,z:0))
+            .rotation3DEffect(.degrees(reduce ? 0 : Double(tilt.width)/6),axis:(x:0,y:1,z:0))
+            .rotation3DEffect(.degrees(reduce ? 0 : -Double(tilt.height)/8),axis:(x:1,y:0,z:0))
             .simultaneousGesture(DragGesture(minimumDistance:6).onChanged { drag in
                 tilt = CGSize(width:max(-78,min(78,drag.translation.width)),height:max(-64,min(64,drag.translation.height)))
             }.onEnded { _ in withAnimation(reduce ? nil : .easeOut(duration:0.26)) { tilt = .zero } })
