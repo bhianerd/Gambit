@@ -1,10 +1,13 @@
 name: Gambit iOS
 on: [push, pull_request, workflow_dispatch]
+concurrency:
+  group: gambit-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
