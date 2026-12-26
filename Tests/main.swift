@@ -250,4 +250,47 @@ do {
     for t in tiers { precondition(t[0] > 290 && t[0] < 430 && t[1] > 120 && t[1] < 240 && t[2] > 25 && t[2] < 100, "\(t)") }
     precondition(WeeklyPrizes(chat:"x",defaults:store).pull("1",pack:9) == nil)
 }
-print("Passed review gating, card sync, Friday cutoff and card pack checks")
+// Opening a pack offers four different cards from that pack, saved until one is kept.
+do {
+    let suite = UUID().uuidString
+    let store = UserDefaults(suiteName:suite)!
+    defer { store.removePersistentDomain(forName:suite) }
+    let book = WeeklyPrizes(chat:"pick",defaults:store)
+    precondition(book.offer("1",pack:0) == nil)
+    book.grant(["1","2"])
+    for pack in 0..<4 {
+        let other = WeeklyPrizes(chat:"pick\(pack)",defaults:store)
+        other.grant(["9"])
+        let four = other.offer("9",pack:pack)!
+        precondition(four.count == 4 && Set(four.map(WeeklyPrizes.base)).count == 4)
+        precondition(four.allSatisfy { WeeklyPrizes.pools[pack].contains(WeeklyPrizes.base($0)) && WeeklyPrizes.packFits(pack,$0) })
+    }
+    let four = book.offer("1",pack:2)!
+    precondition(book.offer("1",pack:0) == four && book.offers["1"] == four)
+    precondition(!book.choose("1",-5) && !book.choose("2",four[0]))
+    precondition(book.choose("1",four[2]) && book.receipts["1"] == four[2])
+    precondition(book.offers["1"] == nil && book.offer("1",pack:2) == nil && !book.choose("1",four[1]))
+    precondition(book.receipts["2"] == -1)
+}
+
+// The 1.8 upgrade reopens every pack once and keeps every week won.
+do {
+    let suite = UUID().uuidString
+    let store = UserDefaults(suiteName:suite)!
+    defer { store.removePersistentDomain(forName:suite) }
+    let a = WeeklyPrizes(chat:"duel.a",defaults:store), b = WeeklyPrizes(chat:"duel.b",defaults:store)
+    a.grant(["0","1","2"]); b.grant(["1"])
+    let first = a.pull("0")!
+    _ = a.pull("1",pack:3)
+    _ = b.pull("1",pack:1)
+    a.mark(first)
+    a.grant(["3"]); _ = a.offer("3",pack:0)
+    store.set(["keep":1],forKey:"duel.a")
+    WeeklyPrizes.reopenPacksOnce(store)
+    precondition(a.receipts == ["0":-1,"1":-1,"2":-1,"3":-1] && b.receipts == ["1":-1])
+    precondition(a.played.isEmpty && a.offers.isEmpty && store.dictionary(forKey:"duel.a") as? [String:Int] == ["keep":1])
+    let again = a.pull("0")!
+    WeeklyPrizes.reopenPacksOnce(store)
+    precondition(a.receipts["0"] == again)
+}
+print("Passed review gating, card sync, Friday cutoff, pick-one-of-four and pack reset checks")

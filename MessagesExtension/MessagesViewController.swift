@@ -18,6 +18,7 @@ struct Match: Codable {
     var done: Bool { round.results.count == 3 }
     var standings: Standing { Standing(match.mine,match.friend,today:today) }
     private let defaults = UserDefaults.standard
+    init() { WeeklyPrizes.reopenPacksOnce() }
 
     private func bankWeeklyPrizes() {
         WeeklyPrizes(chat:self.key).grant(standings.wonWeeks)

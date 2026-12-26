@@ -57,10 +57,11 @@ struct Home: View {
                             ChessPiece(kind:"N").frame(width:31,height:31)
                             Text("Gambit").font(.system(size:25,weight:.bold,design:.rounded))
                             Spacer()
-                            Button { game.host?.requestPresentationStyle(.expanded) } label: {
-                                Label(game.expanded ? "Weekly duel" : "Standings",systemImage:"trophy.fill")
-                                    .font(.subheadline.bold())
-                            }.disabled(game.expanded)
+                            if !game.expanded {
+                                Button { game.host?.requestPresentationStyle(.expanded) } label: {
+                                    Label("Standings",systemImage:"trophy.fill").font(.subheadline.bold())
+                                }
+                            }
                         }
                         lobby
                     }.frame(maxWidth:490).padding(.horizontal,18).padding(.vertical,12).frame(maxWidth:.infinity)
@@ -87,12 +88,11 @@ struct Home: View {
         if !game.note.isEmpty { Text(game.note).font(.callout).foregroundStyle(lime) }
         if game.done {
             Button(action:game.share) { Label("Share result",systemImage:"paperplane.fill") }.buttonStyle(Action())
-            Text(theirs == nil ? "Open your friend's card to compare." : "That’s today’s three. See you tomorrow.")
-                .foregroundStyle(muted).font(.subheadline)
+            Text(theirs == nil ? "Send your result, then open your friend’s card when it arrives." : "That’s today’s three. See you tomorrow.")
+                .foregroundStyle(muted).font(.subheadline).multilineTextAlignment(.center)
             Button { openReview(game.today) } label: {
                 Label("Review all three", systemImage:"arrow.counterclockwise.circle.fill").font(.headline)
             }
-            Text("Sharing includes your moves. Open your friend’s result to compare.").font(.caption).foregroundStyle(muted)
         } else {
             Button(action:game.start) {
                 HStack {
