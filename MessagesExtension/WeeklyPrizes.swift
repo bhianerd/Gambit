@@ -9,7 +9,7 @@ struct WeeklyPrizes {
     private var playsKey: String { key + ".played" }
     var played: [String:Int] { defaults.dictionary(forKey: playsKey) as? [String:Int] ?? [:] }
     func mark(_ slot: Int, undo: Bool = false) {
-        guard !chat.isEmpty, (0..<115).contains(slot) else { return }
+        guard !chat.isEmpty, (0..<165).contains(slot) else { return }
         var entries = played
         let next = entries[String(slot), default: 0] + (undo ? -1 : 1)
         guard next >= 0, next <= receipts.values.filter({ $0 == slot }).count else { return }
@@ -32,10 +32,22 @@ struct WeeklyPrizes {
         if alternate, let index = alternateIDs.firstIndex(of:roll) { return 100 + index }
         return roll
     }
-    func pull(_ week: String) -> Int? {
+    static let packs = ["Knight Courier", "Midnight Gambit", "Royal Revelry", "Courtyard Clash"]
+    static let pools = [[1, 3, 5, 7, 11, 14, 17, 19, 21, 23, 26, 28, 31, 35, 41, 44, 48, 56, 64, 66, 68, 70, 72, 74, 77, 79, 84, 87, 90, 115, 117, 119, 121, 123, 125, 127, 129, 131, 133, 135, 137, 139], [2, 4, 6, 9, 13, 15, 18, 20, 22, 25, 27, 29, 32, 36, 42, 47, 51, 60, 65, 67, 69, 71, 73, 76, 78, 81, 86, 89, 116, 118, 120, 122, 124, 126, 128, 130, 132, 134, 136, 138], [0, 10, 16, 30, 34, 38, 40, 45, 49, 52, 54, 57, 59, 62, 75, 82, 85, 91, 93, 95, 97, 99, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159, 161, 163], [8, 12, 24, 33, 37, 39, 43, 46, 50, 53, 55, 58, 61, 63, 80, 83, 88, 92, 94, 96, 98, 140, 142, 144, 146, 148, 150, 152, 154, 156, 158, 160, 162, 164]]
+    static let titles = ["Knight Line", "Opening Bell", "Pocket Queen", "Rook Report", "Bishop Signal", "Castle Post", "Time Trouble", "Check by Mail", "Queen’s Echo", "Chess Clock", "Lost Bishop", "Knight Shift Live", "Blitz Booth", "Queen’s Cut", "Faraway Fort", "Checkmate FM", "Counterplay", "Knight Vision", "Pawn Express", "Palace Tales", "Royal Premiere", "Grandmaster Tour", "Crown Council", "Castle Kitchen", "The Long Game", "Pawn Picnic", "Double Check", "King’s Bench", "Queen’s Choice", "Castle Cafe", "Quiet Move", "Knight Market", "Rook Route", "Pawn Parade", "King’s Court", "Fork Fight", "Knight Games", "Rank and File", "Checkered Path", "Pawn Shop", "Bishop Brunch", "Castle Garden", "Crown Jewels", "Knight Lights", "Royal Rumble", "Castle Quest", "King’s Feast", "Checkmate Club", "Pawn to Queen", "Royal Archive"]
+    static let challenges = ["Call me for a quick chess match. We each get one ridiculous commentary break.", "Send a voice note imitating a mystery animal. I get three guesses.", "Send a tiny portrait of me made from five keyboard symbols.", "Record a weather forecast for the nearest window in your best news voice.", "Describe a movie in four emoji. I’ll send back my guess.", "Write a three-line postcard from a place you made up.", "We each have a minute to find something orange and send a photo.", "Send a photo of one tiny detail. I’ll guess the whole object.", "Send the sound of an everyday object. Let me guess what made it.", "Send a picture of our mornings at the same hour in our own time zones.", "Invent fake directions to the moon. Send them as a voice memo.", "Take a ten-minute call and show each other one thing worth sketching.", "On a call, tell a story one sentence at a time. End with a plot twist.", "Make a ten-second silent movie and let me dub the dialogue.", "On video, build matching towers from whatever is on our desks.", "Host a two-minute radio show over a call. I’ll be the surprise guest.", "Write three trivia questions about us and host a tiny quiz on a call.", "Trade three photos of the same color from our own neighborhoods.", "Send me half a drawing. I’ll finish it and send you the result.", "Trade voice notes to make a bedtime story with a very silly ending.", "Host a video premiere of our two homemade one-minute movies.", "Give each other live tours of our favorite local spots over a call.", "Plan a video game night with a handmade invitation and a prize speech.", "Cook the same recipe on video and give each plate a fancy name.", "Trade a photo a day for a week. Make a shared album with absurd captions.", "Pack a picnic together and draw a treasure map to the spot.", "Walk together until we find two matching things. Take a victory photo.", "Find a park bench and invent the story of how it got there.", "Pick a color each and race to spot five examples on our walk.", "Meet at a cafe and draw each other on napkins without lifting the pen.", "Take a five-minute silent walk and compare what we noticed.", "Visit a market and find the funniest-shaped fruit together.", "Take turns picking the next turn on a short neighborhood walk.", "Make a shadow animal together and photograph the result.", "Draw a tiny chalk maze together on a permitted sidewalk.", "Meet up and make faces on our plates using fruit.", "Race two paper boats in a basin. Give the winner a grand title.", "Visit a library and pick a book for each other by cover alone.", "Find a mural together and recreate one of the poses.", "Browse a thrift shop together and find the most mysterious object.", "Make pancakes together in the shape of our initials.", "Go to a garden and sketch the same leaf from opposite sides.", "Build a tiny tabletop museum together and give each other a tour.", "Take an evening stroll together and photograph three colorful lights.", "Host a living-room tournament with three silly games and a paper trophy.", "Plan a half-day adventure with three mystery stops and a shared snack.", "Cook a themed dinner together and make a hand-lettered menu.", "Host a game afternoon together and design a team flag.", "Build a blanket city together and watch a movie from inside it.", "Spend an afternoon making a scrapbook page about our best adventure."]
+    static func tier(_ i:Int) -> Int {
+        if i >= 115 { let k = (i-115)%25; return k < 15 ? 0 : k < 20 ? 1 : 2 }
+        return i == 7 || i >= 91 ? 2 : ((4...6).contains(i) || i >= 64 ? 1 : 0)
+    }
+    func pull(_ week: String, pack:Int = 0) -> Int? {
         var saved = receipts
         guard saved[week] == -1 else { return nil }
-        let id = Self.card(roll:Int.random(in:0..<100), alternate:Int.random(in:0..<5) == 0)
+        guard Self.pools.indices.contains(pack) else { return nil }
+        let roll = Int.random(in:0..<10)
+        let tier = roll < 6 ? 0 : roll < 9 ? 1 : 2
+        guard let baseID = Self.pools[pack].filter({ Self.tier($0) == tier }).randomElement() else { return nil }
+        let id = Self.card(roll:baseID, alternate:Int.random(in:0..<5) == 0)
         saved[week] = id
         defaults.set(saved, forKey:key)
         return id
@@ -87,6 +99,47 @@ private struct PrizeLoop: UIViewRepresentable {
     }
 }
 
+// Expansion cards reuse the original illustrated scene windows and game palette.
+private func cardImage(_ id:Int) -> UIImage {
+    if id < 115 { return UIImage(named:"Prize\(id)") ?? UIImage() }
+    let k = id-115
+    let size = CGSize(width:380,height:528)
+    let ink = UIColor(red:0.16,green:0.13,blue:0.23,alpha:1)
+    let mint = UIColor(red:0.42,green:0.83,blue:0.73,alpha:1)
+    let paper = UIColor(red:1,green:0.97,blue:0.88,alpha:1)
+    let doodle = false
+    let tier = WeeklyPrizes.tier(id)
+    let accent = [mint,UIColor.systemTeal,UIColor.systemOrange][tier]
+    let scene = [64, 18, 31, 11, 41, 56, 54, 70, 19, 65, 12, 32, 20, 13, 59, 87, 4, 73, 36, 23, 94, 92, 97, 66, 99, 0, 50, 44, 26, 33, 16, 55, 10, 17, 58, 38, 52, 28, 45, 46, 49, 53, 39, 57, 7, 95, 91, 96, 30, 98][k]
+    return UIGraphicsImageRenderer(size:size).image { context in
+        func box(_ rect:CGRect,_ color:UIColor,_ radius:CGFloat) {
+            color.setFill()
+            UIBezierPath(roundedRect:rect,cornerRadius:radius).fill()
+        }
+        func label(_ text:String,_ y:CGFloat,_ h:CGFloat,_ font:CGFloat,_ color:UIColor) {
+            let paragraph = NSMutableParagraphStyle()
+            paragraph.alignment = .center
+            let face = UIFont.boldSystemFont(ofSize:font)
+            (text as NSString).draw(in:CGRect(x:26,y:y,width:328,height:h),withAttributes:[.font:UIFont(descriptor:face.fontDescriptor.withDesign(doodle ? .rounded : .default) ?? face.fontDescriptor,size:font),.foregroundColor:color,.paragraphStyle:paragraph])
+        }
+        box(CGRect(origin:.zero,size:size),ink,30)
+        box(CGRect(x:6,y:6,width:368,height:516),accent,27)
+        box(CGRect(x:14,y:14,width:352,height:500),paper,20)
+        if !doodle { box(CGRect(x:25,y:24,width:330,height:48),ink,10) }
+        label(WeeklyPrizes.titles[k],34,36,24,doodle ? ink : paper)
+        let rect = CGRect(x:25,y:80,width:330,height:204)
+        context.cgContext.saveGState()
+        UIBezierPath(roundedRect:rect,cornerRadius:doodle ? 18 : 3).addClip()
+        UIImage(named:"Prize\(scene)")?.draw(in:CGRect(origin:.zero,size:size))
+        context.cgContext.restoreGState()
+        box(CGRect(x:25,y:295,width:330,height:30),accent,9)
+        let mode = k < 25 ? "REMOTE" : "IN PERSON"
+        label(["COMMON","RARE","LEGENDARY"][tier] + "    ·    " + mode + "    /    " + String(k+101),302,24,13,ink)
+        label(WeeklyPrizes.challenges[k],350,125,19,ink)
+        label(doodle ? "Daily Doodle Club  ·  02" : "GAMBIT  /  02",480,24,13,ink)
+    }
+}
+
 private struct PrizeDisplay: View {
     let id: Int
     let finish: String
@@ -94,7 +147,7 @@ private struct PrizeDisplay: View {
     var body: some View {
         if let url = prizeMovie(id) {
             if reduce {
-                Image("Prize\(id)").resizable().scaledToFit()
+                Image(uiImage:cardImage(id)).resizable().scaledToFit()
             } else {
                 Color.clear.aspectRatio(380.0/528, contentMode:.fit)
                     .overlay(PrizeLoop(id:id,url:url).id(id))
@@ -120,7 +173,7 @@ private struct FoilPrize: View {
         }
     }
     var body: some View {
-        Image("Prize\(id)").resizable().scaledToFit()
+        Image(uiImage:cardImage(id)).resizable().scaledToFit()
             .overlay {
                 GeometryReader { geo in
                     let w = geo.size.width
@@ -145,6 +198,7 @@ private struct FoilPrize: View {
 }
 
 private struct VictoryPack: View {
+    let pack: Int
     let count: Int
     let pull: () -> Int?
     let finish: (Int) -> Void
@@ -155,7 +209,7 @@ private struct VictoryPack: View {
     @State private var arrived = false
 
     private var wrapper: some View {
-        Image("VictoryPack").resizable().frame(width:144,height:216)
+        Image("Pack\(pack)").resizable().scaledToFill().frame(width:144,height:216).clipped()
     }
 
     var body: some View {
@@ -164,7 +218,7 @@ private struct VictoryPack: View {
             reward = id
         } label: {
             VStack(spacing:6) {
-                Label("Weekly victory",systemImage:"crown.fill").font(.headline)
+                Label(WeeklyPrizes.packs[pack],systemImage:"crown.fill").font(.headline)
                 ZStack {
                     if let id = reward {
                         ForEach(0..<12,id: \.self) { index in
@@ -175,7 +229,7 @@ private struct VictoryPack: View {
                                 .opacity(revealed ? 0 : 1)
                                 .animation(reduce ? nil : .easeOut(duration:0.58),value:revealed)
                         }
-                        Image("Prize\(id)").resizable().scaledToFit().frame(height:202)
+                        Image(uiImage:cardImage(id)).resizable().scaledToFit().frame(height:202)
                             .shadow(color:.yellow.opacity(0.55),radius:10)
                             .scaleEffect(revealed ? 1 : 0.66)
                             .rotation3DEffect(.degrees(revealed ? 0 : 88),axis:(x:0,y:1,z:0))
@@ -222,6 +276,7 @@ struct WinnerShelf: View {
     @State private var selected: Int?
     @Environment(\.accessibilityReduceMotion) private var reduce
     @State private var played: [String:Int] = [:]
+    @State private var pack = 0
     private let topics = ["Make plans", "Mischief", "Mischief", "Mischief", "Mischief", "Mischief", "Mischief", "Make plans", "Favors", "Mischief", "Favors", "Mischief", "Mischief", "Mischief", "Mischief", "Counters", "Make plans", "Mischief", "Mischief", "Mischief", "Mischief", "Mischief", "Mischief", "Mischief", "Favors", "Favors", "Mischief", "Favors", "Favors", "Mischief", "Favors", "Mischief", "Mischief", "Favors", "Favors", "Favors", "Mischief", "Favors", "Favors", "Favors", "Favors", "Mischief", "Favors", "Make plans", "Favors", "Make plans", "Make plans", "Counters", "Mischief", "Make plans", "Make plans", "Counters", "Make plans", "Make plans", "Favors", "Make plans", "Favors", "Make plans", "Make plans", "Make plans", "Favors", "Make plans", "Make plans", "Make plans", "Long distance", "Long distance", "Long distance", "Long distance", "Long distance", "Long distance", "Long distance", "Long distance", "Long distance", "Long distance", "Long distance", "Favors", "Long distance", "Counters", "Counters", "Long distance", "Make plans", "Long distance", "Make plans", "Make plans", "Counters", "Make plans", "Counters", "Long distance", "Counters", "Counters", "Counters", "Make plans", "Make plans", "Make plans", "Make plans", "Make plans", "Make plans", "Make plans", "Make plans", "Make plans"]
     private let descriptions = [
         "Fork Service. The knight ordered two mains. We’re going out to eat. Order for each other, allergies respected.",
@@ -340,9 +395,12 @@ struct WinnerShelf: View {
         "Castle Siesta. Drawbridge up. Do not disturb. Fifteen-minute call this week. No agenda. Pajamas encouraged.",
         "Flying Bishop. The diagonal goes all the way to departures. Give me a video tour of your block. I’ll show you mine."
 ]
-    private let finishes = ["Satin", "Satin", "Satin", "Satin", "Silver", "Silver", "Silver", "Ghost", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Ultimate", "Prism", "Starlight", "Sunburst", "Ghost", "Ultimate", "Prism", "Starlight", "Sunburst", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Silver", "Silver", "Silver", "Silver", "Silver"]
+    private let finishes = ["Satin", "Satin", "Satin", "Satin", "Silver", "Silver", "Silver", "Ghost", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Ultimate", "Prism", "Starlight", "Sunburst", "Ghost", "Ultimate", "Prism", "Starlight", "Sunburst", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Silver", "Silver", "Silver", "Silver", "Silver"] + ["Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Silver", "Silver", "Silver", "Silver", "Silver", "Prism", "Prism", "Prism", "Prism", "Prism", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Silver", "Silver", "Silver", "Silver", "Silver", "Prism", "Prism", "Prism", "Prism", "Prism"]
+    private func caption(_ id:Int) -> String {
+        id < 115 ? descriptions[id] : WeeklyPrizes.titles[id-115] + ". " + WeeklyPrizes.challenges[id-115]
+    }
     private var slots: [Int] {
-        (0..<100).flatMap { i -> [Int] in
+        (Array(0..<100) + Array(115..<165)).flatMap { i -> [Int] in
             if let index = WeeklyPrizes.alternateIDs.firstIndex(of:i), count(100+index) > 0 {
                 return [i,100+index]
             }
@@ -362,20 +420,33 @@ struct WinnerShelf: View {
                 selected = nil
             } label: {
                 HStack {
-                    Image(systemName:"crown.fill")
-                    Text("Weekly prizes").font(.headline)
+                    Image("Pack2").resizable().scaledToFit().frame(width:36,height:46).clipShape(RoundedRectangle(cornerRadius:5)).rotationEffect(.degrees(-7))
+                    Text("Card collection").font(.headline)
                     Spacer()
-                    Text("\(total) / 100").monospacedDigit()
+                    Text("\(total) / 150").monospacedDigit()
                     Image(systemName:expanded ? "chevron.up" : "chevron.down")
                 }.padding(14).background(tint,in:RoundedRectangle(cornerRadius:16)).foregroundStyle(ink)
             }.buttonStyle(.plain)
             if let next = packs.first {
-                VictoryPack(count:packs.count, pull:{ book.pull(next) }) { id in
-                    receipts = book.receipts
-                    withAnimation(reduce ? nil : .spring(duration:0.35)) {
-                        expanded = true
-                        selected = id
+                Picker("Play together",selection:Binding(get:{pack / 2},set:{pack = $0 * 2})) {
+                    Text("Remote").tag(0)
+                    Text("In person").tag(1)
+                }.pickerStyle(.segmented)
+                HStack {
+                    ForEach(0..<2,id:\.self) { offset in
+                        let choice = pack / 2 * 2 + offset
+                        Button { pack = choice } label: {
+                            Text(WeeklyPrizes.packs[choice]).font(.subheadline.bold())
+                                .frame(maxWidth:.infinity,minHeight:44)
+                                .background(pack == choice ? tint : Color.gray.opacity(0.18),in:RoundedRectangle(cornerRadius:12))
+                                .foregroundStyle(pack == choice ? ink : Color.primary)
+                        }.buttonStyle(.plain)
                     }
+                }
+                VictoryPack(pack:pack,count:packs.count,pull:{ book.pull(next,pack:pack) }) { id in
+                    receipts = book.receipts
+                    expanded = true
+                    selected = id
                 }.id(next)
             }
             if expanded || !packs.isEmpty {
@@ -386,11 +457,11 @@ struct WinnerShelf: View {
             if expanded {
                 Text("15 cards can appear with alternate art · 20% chance on those cards").font(.caption)
                 if let id = selected {
-                    Text(finishes[id] + (id >= 100 ? " · Alternate art" : "") + (prizeMovie(id) == nil ? " · Drag to tilt" : (reduce ? "" : " · Animated"))).font(.caption.bold())
+                    Text(finishes[id] + ((100..<115).contains(id) ? " · Alternate art" : "") + (prizeMovie(id) == nil ? " · Drag to tilt" : (reduce ? "" : " · Animated"))).font(.caption.bold())
                     PrizeDisplay(id:id,finish:finishes[id]).frame(maxWidth:310)
-                        .accessibilityLabel(descriptions[id]).id(id)
+                        .accessibilityLabel(caption(id)).id(id)
                         .transition(.scale(scale:0.65).combined(with:.opacity))
-                    let topic = topics[WeeklyPrizes.base(id)]
+                    let topic = id >= 115 ? (id < 140 ? "Long distance" : "Make plans") : topics[WeeklyPrizes.base(id)]
                     let used = played[String(id), default: 0]
                     let remaining = count(id) - used
                     Text("\(topic) · \(remaining) left").font(.subheadline.bold())
@@ -417,16 +488,16 @@ struct WinnerShelf: View {
                         Button { selected = i } label: {
                             VStack(spacing:3) {
                                 if copies > 0 {
-                                    Image("Prize\(i)").resizable().scaledToFit()
+                                    Image(uiImage:cardImage(i)).resizable().scaledToFit()
                                         .opacity(played[String(i), default: 0] >= copies ? 0.45 : 1)
                                 } else {
                                     RoundedRectangle(cornerRadius:8).fill(ink).aspectRatio(380.0/528,contentMode:.fit)
                                         .overlay(Image(systemName:"lock.fill").foregroundStyle(tint))
                                 }
-                                Text(String(format:"%03d",WeeklyPrizes.base(i)+1) + (i >= 100 ? "★" : "") + (copies > 1 ? " ×\(copies)" : "")).font(.caption.monospacedDigit())
+                                Text(String(format:"%03d",WeeklyPrizes.base(i)+1 - (i >= 115 ? 15 : 0)) + ((100..<115).contains(i) ? "★" : "") + (copies > 1 ? " ×\(copies)" : "")).font(.caption.monospacedDigit())
                             }
                         }.disabled(copies == 0).buttonStyle(.plain)
-                        .accessibilityLabel(copies == 0 ? "Card \(i+1), locked" : descriptions[i] + ", \(copies) copies")
+                        .accessibilityLabel(copies == 0 ? "Card \(i+1), locked" : caption(i) + ", \(copies) copies")
                     }
                 }
             }
@@ -441,7 +512,7 @@ func composePrize(_ id: Int, in conversation: MSConversation?) {
         conversation.insertAttachment(url, withAlternateFilename:"Weekly-prize.gif", completionHandler:nil)
         return
     }
-    guard let data = UIImage(named:"Prize\(id)")?.pngData() else { return }
+    guard let data = cardImage(id).pngData() else { return }
     let url = FileManager.default.temporaryDirectory.appendingPathComponent("prize-\(id).png")
     do {
         try data.write(to:url,options:.atomic)

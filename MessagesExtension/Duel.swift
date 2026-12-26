@@ -34,12 +34,15 @@ enum Schedule {
 // Each player owns one immutable result per day. Older bubbles can fill gaps.
 struct Record: Codable {
     var scores: [Int:Int] = [:]
+    var attempts: [Int:[[String]]]? = nil
     func url(today: Int) -> URL {
         let bytes = Data((max(0,today-899)...today).map { UInt8((scores[$0] ?? -1)+1) })
         let payload = bytes.base64EncodedString().replacingOccurrences(of: "/", with: "_")
-        return URL(string:"https://gambit.invalid/v1/\(today)/\(payload)")!
+        let replay = attempts?[today]?.map { $0.joined(separator:",") }.joined(separator:"|").replacingOccurrences(of:"|",with:"~") ?? ""
+        let suffix = replay.isEmpty ? "" : "?moves=" + replay
+        return URL(string:"https://gambit.invalid/v1/\(today)/\(payload)\(suffix)")!
     }
-    mutating func receive(_ url: URL, today: Int) {
+    mutating func receive(_ url: URL, today: Int, puzzles: (Int)->[Tactic] = Schedule.puzzles) {
         let parts = url.pathComponents
         guard url.host == "gambit.invalid", parts.count == 4, parts[1] == "v1",
               let end = Int(parts[2]), (0...today).contains(end),
@@ -48,6 +51,16 @@ struct Record: Codable {
         for (offset,value) in data.reversed().enumerated() where value > 0 && scores[end-offset] == nil {
             scores[end-offset] = Int(value)-1
         }
+        guard let mask = scores[end], data.last == UInt8(mask+1), attempts?[end] == nil,
+              let value = URLComponents(url:url,resolvingAgainstBaseURL:false)?.queryItems?.first(where:{$0.name == "moves"})?.value,
+              value.utf8.count <= 512 else { return }
+        let lines = value.components(separatedBy:"~").map { $0.components(separatedBy:",") }
+        let set = puzzles(end)
+        guard lines.count == 3, set.count == 3, lines.indices.allSatisfy({
+            Attempt.valid(lines[$0],puzzle:set[$0],solved:mask & (1 << $0) != 0)
+        }) else { return }
+        if attempts == nil { attempts = [:] }
+        attempts?[end] = lines
     }
 }
 
@@ -100,15 +113,31 @@ struct Standing {
 struct Round: Codable {
     var day: Int
     var results: [Bool] = []
+    var moves: [[String]]? = nil
     var step = 0
     var reviewing = false
     var mask: Int { results.enumerated().reduce(0) { $0 | ($1.element ? 1 << $1.offset : 0) } }
     mutating func play(_ move: String, puzzle: Tactic) {
         guard results.count < 3, !reviewing, puzzle.steps[step].legal.contains(move) else { return }
+        if moves == nil && results.isEmpty && step == 0 { moves = [[],[],[]] }
+        moves?[results.count].append(move)
         let right = puzzle.steps[step].answers.contains(move)
         if right && step+1 < puzzle.steps.count { step += 1; return }
         results.append(right)
         step = 0
         reviewing = true
+    }
+}
+
+enum Attempt {
+    // A line ends at the first miss or the last correct player move.
+    static func valid(_ moves:[String], puzzle:Tactic, solved:Bool) -> Bool {
+        guard !moves.isEmpty, moves.count <= puzzle.steps.count else { return false }
+        for (i,move) in moves.enumerated() {
+            let step = puzzle.steps[i]
+            guard step.legal.contains(move) else { return false }
+            if !step.answers.contains(move) { return !solved && i == moves.count - 1 }
+        }
+        return solved && moves.count == puzzle.steps.count
     }
 }

@@ -64,13 +64,18 @@ struct Match: Codable {
         guard today == Schedule.day() else { refresh(); return }
         guard !done else { return }
         round.play(move,puzzle:Schedule.puzzles(today)[round.results.count])
-        if done { match.mine.scores[today] = round.mask }
+        if done { bankRound() }
         save()
+    }
+    private func bankRound() {
+        match.mine.scores[today] = round.mask
+        if match.mine.attempts == nil { match.mine.attempts = [:] }
+        match.mine.attempts?[today] = round.moves
     }
     func share() {
         refresh()
         guard let host, let chat = host.activeConversation, !key.isEmpty else { return }
-        if done { match.mine.scores[today] = round.mask; save() }
+        if done { bankRound(); save() }
         let message = MSMessage()
         let card = MSMessageTemplateLayout()
         card.caption = done ? "♞  Gambit · Three played" : "♞  Gambit · Let's duel"

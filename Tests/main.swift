@@ -125,3 +125,27 @@ do {
     book.mark(slot, undo:true)
     precondition(book.played[String(slot)] == 0)
 }
+
+do {
+    var r = Round(day:2)
+    for (i,p) in sets[2].enumerated() {
+        r.reviewing = false
+        if i == 0 { r.play(p.steps[0].legal.first { !p.steps[0].answers.contains($0) }!,puzzle:p) }
+        else { for s in p.steps { r.play(s.answers[0],puzzle:p) } }
+    }
+    let shared = Record(scores:[2:r.mask],attempts:[2:r.moves!]).url(today:2)
+    var peer = Record()
+    peer.receive(shared,today:2,puzzles:puzzles)
+    precondition(peer.attempts?[2] == r.moves && peer.scores[2] == 6)
+    var malformed = Record()
+    malformed.receive(URL(string:shared.absoluteString+"bad")!,today:2,puzzles:puzzles)
+    precondition(malformed.attempts == nil && malformed.scores[2] == 6)
+    let legacy = try JSONDecoder().decode(Record.self,from:Data(#"{"scores":{}}"#.utf8))
+    precondition(legacy.attempts == nil)
+}
+
+do {
+    let ids = WeeklyPrizes.pools.flatMap { $0 }
+    precondition(ids.count == 150 && Set(ids) == Set(Array(0..<100) + Array(115..<165)))
+    for pool in WeeklyPrizes.pools { precondition(Set(pool.map(WeeklyPrizes.tier)) == Set([0,1,2])) }
+}
