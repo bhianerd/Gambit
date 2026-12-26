@@ -255,7 +255,7 @@ private func expansionCard(_ id:Int) -> UIImage {
     let size = CGSize(width:380,height:528)
     let ink = UIColor(red:0.153,green:0.125,blue:0.212,alpha:1)
     let paper = UIColor(red:1,green:0.96,blue:0.85,alpha:1)
-    let scene = [1, 62, 31, 79, 41, 56, 54, 70, 19, 65, 12, 14, 20, 13, 89, 87, 4, 73, 36, 23, 94, 84, 97, 18, 99, 49, 50, 44, 8, 60, 16, 55, 10, 17, 58, 38, 86, 28, 45, 2, 0, 53, 39, 57, 25, 95, 91, 96, 82, 98][k]
+    let scene = [1, 62, 31, 22, 41, 56, 54, 70, 19, 65, 12, 14, 20, 13, 27, 87, 4, 73, 36, 23, 94, 84, 97, 18, 99, 49, 50, 44, 8, 60, 16, 55, 10, 17, 58, 38, 86, 28, 26, 2, 0, 74, 39, 57, 25, 95, 91, 96, 82, 98][k]
     func gradient(_ colors:[UIColor],_ rect:CGRect,horizontal:Bool) -> UIColor {
         let image = UIGraphicsImageRenderer(size:rect.size).image { context in
             let space = CGColorSpaceCreateDeviceRGB()

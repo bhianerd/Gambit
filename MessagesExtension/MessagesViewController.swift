@@ -73,7 +73,7 @@ struct Match: Codable {
         match.mine.attempts?[today] = round.moves
     }
     // The message bubble uses the card palette: ink, mint trim, cream type and the board knight.
-    static func bubble(played: Bool) -> UIImage {
+    static func bubble(played: Bool, day: Int = Schedule.day()) -> UIImage {
         let size = CGSize(width:320,height:140)
         let ink = UIColor(red:0.153,green:0.125,blue:0.212,alpha:1)
         let mint = UIColor(red:0.40,green:0.85,blue:0.73,alpha:1)
@@ -93,7 +93,10 @@ struct Match: Codable {
             knight?.draw(in:CGRect(x:197,y:16,width:104,height:104))
             let rounded = UIFont.systemFont(ofSize:36,weight:.heavy).fontDescriptor.withDesign(.rounded)!
             ("Gambit" as NSString).draw(at:CGPoint(x:24,y:24),withAttributes:[.font:UIFont(descriptor:rounded,size:36),.foregroundColor:paper])
-            let label = Date().formatted(.dateTime.weekday(.wide).month().day())
+            // The game day is Chicago time, whatever the phone's time zone.
+            var style = Date.FormatStyle.dateTime.weekday(.wide).month().day()
+            style.timeZone = Schedule.calendar.timeZone
+            let label = Schedule.calendar.date(byAdding:.day,value:day,to:Schedule.origin)!.addingTimeInterval(12*3600).formatted(style)
             (label.uppercased() as NSString).draw(at:CGPoint(x:26,y:72),withAttributes:[.font:UIFont.systemFont(ofSize:12,weight:.bold),.foregroundColor:mint,.kern:1.4])
             for i in 0..<3 {
                 let rect = CGRect(x:26+CGFloat(i)*26,y:96,width:20,height:20)
@@ -118,7 +121,7 @@ struct Match: Codable {
         let card = MSMessageTemplateLayout()
         card.caption = done ? "♞  Gambit · Three played" : "♞  Gambit · Let's duel"
         card.subcaption = done ? "Can you beat my score?" : "Three chess tactics a day · One weekly title"
-        card.image = Game.bubble(played:done)
+        card.image = Game.bubble(played:done,day:today)
         message.layout = card
         message.url = match.mine.url(today:today)
         message.summaryText = card.caption

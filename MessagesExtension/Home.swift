@@ -264,7 +264,7 @@ struct DayReview: View {
                     last:move ?? position.last,badge:correct) { choice,_ in trial = choice }
                 .id("\(day)-\(mode)-\(index)-\(i)")
             if correct == false {
-                Text(mode == 3 ? "Not this one · Try again" : "Missed move · Best was \(position.answers[0])").foregroundStyle(coral)
+                Text(mode == 3 ? "Not this one · Try again" : "Missed move · Best was \(position.answers[0].prefix(2)) → \(position.answers[0].dropFirst(2))").foregroundStyle(coral)
             } else if mode == 3 {
                 Text(correct == true && i+1 == count ? "Solved · Unscored" : "Practice · Unscored").foregroundStyle(muted)
             }

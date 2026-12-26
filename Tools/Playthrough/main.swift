@@ -38,7 +38,8 @@ final class Playthrough: UIResponder, UIApplicationDelegate {
 
     func shot<V: View>(_ name: String, height: CGFloat = 844, _ view: V) async {
         window.frame = CGRect(x: 0, y: 0, width: 390, height: height)
-        let host = UIHostingController(rootView: view.environment(\.colorScheme, .dark))
+        let host = UIHostingController(rootView: ZStack { pine.ignoresSafeArea(); view }
+            .foregroundStyle(.white).tint(lime).environment(\.colorScheme, .dark))
         window.rootViewController = host
         host.view.frame = window.bounds
         try? await Task.sleep(for: .milliseconds(1200))
