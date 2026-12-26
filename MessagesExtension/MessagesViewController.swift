@@ -72,6 +72,44 @@ struct Match: Codable {
         if match.mine.attempts == nil { match.mine.attempts = [:] }
         match.mine.attempts?[today] = round.moves
     }
+    // The message bubble uses the card palette: ink, mint trim, cream type and the board knight.
+    static func bubble(played: Bool) -> UIImage {
+        let size = CGSize(width:320,height:140)
+        let ink = UIColor(red:0.153,green:0.125,blue:0.212,alpha:1)
+        let mint = UIColor(red:0.40,green:0.85,blue:0.73,alpha:1)
+        let paper = UIColor(red:1,green:0.96,blue:0.85,alpha:1)
+        let renderer = ImageRenderer(content:ChessPiece(kind:"N").frame(width:104,height:104))
+        renderer.scale = 3
+        let knight = renderer.uiImage
+        return UIGraphicsImageRenderer(size:size).image { context in
+            ink.setFill()
+            context.fill(CGRect(origin:.zero,size:size))
+            mint.setStroke()
+            let trim = UIBezierPath(roundedRect:CGRect(x:7,y:7,width:306,height:126),cornerRadius:16)
+            trim.lineWidth = 4
+            trim.stroke()
+            mint.withAlphaComponent(0.16).setFill()
+            UIBezierPath(ovalIn:CGRect(x:200,y:22,width:98,height:98)).fill()
+            knight?.draw(in:CGRect(x:197,y:16,width:104,height:104))
+            let rounded = UIFont.systemFont(ofSize:36,weight:.heavy).fontDescriptor.withDesign(.rounded)!
+            ("Gambit" as NSString).draw(at:CGPoint(x:24,y:24),withAttributes:[.font:UIFont(descriptor:rounded,size:36),.foregroundColor:paper])
+            let label = Date().formatted(.dateTime.weekday(.wide).month().day())
+            (label.uppercased() as NSString).draw(at:CGPoint(x:26,y:72),withAttributes:[.font:UIFont.systemFont(ofSize:12,weight:.bold),.foregroundColor:mint,.kern:1.4])
+            for i in 0..<3 {
+                let rect = CGRect(x:26+CGFloat(i)*26,y:96,width:20,height:20)
+                // Never show which puzzles were solved: the friend may not have played yet.
+                if played {
+                    mint.setFill()
+                    UIBezierPath(ovalIn:rect).fill()
+                } else {
+                    paper.withAlphaComponent(0.25).setStroke()
+                    let ring = UIBezierPath(ovalIn:rect.insetBy(dx:1.5,dy:1.5))
+                    ring.lineWidth = 2
+                    ring.stroke()
+                }
+            }
+        }
+    }
     func share() {
         refresh()
         guard let host, let chat = host.activeConversation, !key.isEmpty else { return }
@@ -80,16 +118,7 @@ struct Match: Codable {
         let card = MSMessageTemplateLayout()
         card.caption = done ? "♞  Gambit · Three played" : "♞  Gambit · Let's duel"
         card.subcaption = done ? "Can you beat my score?" : "Three chess tactics a day · One weekly title"
-        let renderer = UIGraphicsImageRenderer(size: CGSize(width:320,height:140))
-        card.image = renderer.image { context in
-            UIColor(red:0.05,green:0.19,blue:0.17,alpha:1).setFill()
-            context.fill(CGRect(x:0,y:0,width:320,height:140))
-            let lime = UIColor(red:0.91,green:0.99,blue:0.52,alpha:1)
-            ("♞" as NSString).draw(at:CGPoint(x:203,y:9),withAttributes:[.font:UIFont.systemFont(ofSize:96),.foregroundColor:lime])
-            ("Gambit" as NSString).draw(at:CGPoint(x:20,y:36),withAttributes:[.font:UIFont.boldSystemFont(ofSize:38),.foregroundColor:UIColor.white])
-            let label = Date().formatted(.dateTime.weekday(.wide).month().day())
-            (label as NSString).draw(at:CGPoint(x:22,y:86),withAttributes:[.font:UIFont.systemFont(ofSize:15),.foregroundColor:lime])
-        }
+        card.image = Game.bubble(played:done)
         message.layout = card
         message.url = match.mine.url(today:today)
         message.summaryText = card.caption

@@ -18,14 +18,14 @@ struct Action: ButtonStyle {
 
 struct Home: View {
     @ObservedObject var game: Game
-    @State private var review = false
+    @State private var review: Int?
     var body: some View {
         ZStack {
             pine.ignoresSafeArea()
             if game.key.isEmpty {
                 Text("Open Gambit in a conversation with one friend.").padding()
-            } else if review && game.done && game.expanded {
-                DayReview(game:game) { review = false }.id(game.key + String(game.today))
+            } else if let day = review, game.expanded, Review.days(mine:game.match.mine,today:game.today).contains(day) {
+                DayReview(game:game,close:{ review = nil },day:day).id(game.key + String(day))
             } else if game.playing && game.expanded {
                 Board(game:game).id(game.today)
             } else {
@@ -45,8 +45,8 @@ struct Home: View {
                 }
             }
         }.foregroundStyle(.white).tint(lime)
-        .onChange(of:game.today) { review = false }
-        .onChange(of:game.key) { review = false }
+        .onChange(of:game.today) { review = nil }
+        .onChange(of:game.key) { review = nil }
         .task(id:game.today) {
             let next = Schedule.calendar.date(byAdding:.day,value:game.today+1,to:Schedule.origin)!
             do { try await Task.sleep(for:.seconds(max(1,next.timeIntervalSinceNow))); game.refresh() } catch {}
@@ -68,11 +68,9 @@ struct Home: View {
             Button(action:game.share) { Label("Share result",systemImage:"paperplane.fill") }.buttonStyle(Action())
             Text(theirs == nil ? "Open your friend's card to compare." : "That’s today’s three. See you tomorrow.")
                 .foregroundStyle(muted).font(.subheadline)
-            Button {
-                game.playing = false
-                review = true
-                game.host?.requestPresentationStyle(.expanded)
-            } label: { Label("Review all three", systemImage:"arrow.counterclockwise.circle.fill").font(.headline) }
+            Button { openReview(game.today) } label: {
+                Label("Review all three", systemImage:"arrow.counterclockwise.circle.fill").font(.headline)
+            }
             Text("Sharing includes your moves. Open your friend’s result to compare.").font(.caption).foregroundStyle(muted)
         } else {
             Button(action:game.start) {
@@ -83,6 +81,11 @@ struct Home: View {
             }.buttonStyle(Action())
             if theirs != nil { Label("Friend’s result hidden until you finish",systemImage:"lock.fill").font(.caption).foregroundStyle(muted) }
             Button("Invite a friend",action:game.share).font(.subheadline.bold()).frame(minHeight:30)
+            if let past = Review.days(mine:game.match.mine,today:game.today).first {
+                Button { openReview(past) } label: {
+                    Label("Past puzzles",systemImage:"clock.arrow.circlepath").font(.subheadline.bold())
+                }
+            }
         }
         if game.expanded {
             WinnerShelf(chat:game.key) { id in
@@ -105,6 +108,11 @@ struct Home: View {
             }
             Text("Tactics from Lichess · CC0").font(.caption).foregroundStyle(muted)
         }
+    }
+    func openReview(_ day: Int) {
+        game.playing = false
+        review = day
+        game.host?.requestPresentationStyle(.expanded)
     }
     func score(_ name:String,_ points:Int,_ mask:Int?) -> some View {
         VStack(spacing:4) {
@@ -129,31 +137,62 @@ struct Home: View {
     }
 }
 
-private struct DayReview: View {
+struct DayReview: View {
     @ObservedObject var game: Game
     let close: () -> Void
-    @State private var index = 0
-    @State private var mode = 0
+    @State private var day: Int
+    @State private var index: Int
+    @State private var mode: Int
+    init(game: Game, close: @escaping () -> Void, day: Int, index: Int = 0, mode: Int = 0) {
+        self.game = game
+        self.close = close
+        _day = State(initialValue:day)
+        _index = State(initialValue:index)
+        _mode = State(initialValue:mode)
+    }
     @State private var step = 0
     @State private var trial: String?
-    private var puzzle: Tactic { Schedule.puzzles(game.today)[index] }
+    private var days: [Int] { Review.days(mine:game.match.mine,today:game.today) }
+    private var puzzle: Tactic { Schedule.puzzles(day)[index] }
     private var line: [String] {
-        let solution = puzzle.steps.map { $0.answers[0] }
         switch mode {
-        case 0: return game.round.moves?[index] ?? []
-        case 1: return game.match.friend.attempts?[game.today]?[index] ?? []
-        default: return solution
+        case 0: return Review.mine(game.match.mine,day:day,index:index)
+        case 1: return Review.friend(game.match.friend,mine:game.match.mine,day:day,index:index)
+        default: return Review.solution(puzzle,mine:game.match.mine,day:day)
         }
     }
     private func reset() { step = 0; trial = nil }
+    private var title: String {
+        if day == game.today { return "Today’s puzzles" }
+        let date = Schedule.calendar.date(byAdding:.day,value:day,to:Schedule.origin)!
+        return date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day())
+    }
+    private func move(_ offset: Int) {
+        guard let i = days.firstIndex(of:day), days.indices.contains(i+offset) else { return }
+        day = days[i+offset]
+        index = 0
+        reset()
+    }
     var body: some View {
         ScrollView {
             VStack(spacing:14) {
                 HStack {
                     Button(action:close) { Label("Results",systemImage:"chevron.left") }
                     Spacer()
-                    Text("Today’s puzzles").font(.headline)
                 }
+                HStack(spacing:12) {
+                    Button { move(1) } label: { Image(systemName:"chevron.left.circle.fill").font(.title2) }
+                        .disabled(days.last == day).accessibilityLabel("Earlier day")
+                    VStack(spacing:4) {
+                        Text(title).font(.headline)
+                        HStack(spacing:14) {
+                            dayMarks("You",game.match.mine.scores[day])
+                            dayMarks("Friend",game.match.friend.scores[day])
+                        }
+                    }.frame(maxWidth:.infinity)
+                    Button { move(-1) } label: { Image(systemName:"chevron.right.circle.fill").font(.title2) }
+                        .disabled(days.first == day).accessibilityLabel("Later day")
+                }.padding(12).background(.white.opacity(0.06),in:RoundedRectangle(cornerRadius:16))
                 Picker("Puzzle",selection:$index) {
                     ForEach(0..<3,id:\.self) { i in
                         Text("Puzzle \(i+1)").tag(i)
@@ -165,16 +204,34 @@ private struct DayReview: View {
                     Text("Solution").tag(2)
                     Text("Retry").tag(3)
                 }.pickerStyle(.segmented).onChange(of:mode) { reset() }
-                if line.isEmpty {
-                    Text(mode == 1 && game.match.friend.scores[game.today] == nil ?
-                         "Open your friend’s shared result to compare." : "No moves recorded for this result. You can still review the solution.")
-                        .padding()
-                } else { replay }
+                if mode == 3 || !line.isEmpty { replay } else {
+                    Text(emptyNote).foregroundStyle(muted).multilineTextAlignment(.center).padding()
+                }
             }.frame(maxWidth:520).padding().frame(maxWidth:.infinity)
+        }
+        .onChange(of:game.today) { if !days.contains(day) { close() } }
+    }
+    private var emptyNote: String {
+        if mode == 1 {
+            return game.match.friend.scores[day] == nil ? "Open your friend’s shared result to compare." :
+                "Your friend’s card had their score for this day but not their moves."
+        }
+        return "No moves recorded for this result. You can still review the solution."
+    }
+    private func dayMarks(_ name: String,_ mask: Int?) -> some View {
+        HStack(spacing:3) {
+            Text(name).font(.caption.bold()).foregroundStyle(name == "You" ? lime : muted)
+            if let mask {
+                ForEach(0..<3,id:\.self) { i in
+                    Image(systemName:mask & (1<<i) != 0 ? "checkmark.circle.fill" : "xmark.circle.fill")
+                        .font(.caption).foregroundStyle(mask & (1<<i) != 0 ? lime : coral)
+                }
+            } else { Text("—").font(.caption).foregroundStyle(muted) }
         }
     }
     private var replay: some View {
-        let i = min(step,line.count-1)
+        let count = mode == 3 ? puzzle.steps.count : line.count
+        let i = min(step,count-1)
         let position = puzzle.steps[i]
         let move = mode == 3 ? trial : line[i]
         let correct = move.map { position.answers.contains($0) }
@@ -184,21 +241,21 @@ private struct DayReview: View {
             Text(move.map { "\($0.prefix(2)) → \($0.dropFirst(2))" } ?? (puzzle.white ? "White to move" : "Black to move")).font(.headline)
             Surface(position:board, white:puzzle.white, legal:mode == 3 && trial == nil ? Set(position.legal) : [],
                     last:move ?? position.last,badge:correct) { choice,_ in trial = choice }
-                .id("\(mode)-\(index)-\(i)")
+                .id("\(day)-\(mode)-\(index)-\(i)")
             if correct == false {
-                Text("Missed move · Try \(position.answers[0])").foregroundStyle(coral)
+                Text(mode == 3 ? "Not this one · Try again" : "Missed move · Best was \(position.answers[0])").foregroundStyle(coral)
             } else if mode == 3 {
-                Text(correct == true && i+1 == line.count ? "Solved · Unscored" : "Practice · Unscored")
+                Text(correct == true && i+1 == count ? "Solved · Unscored" : "Practice · Unscored").foregroundStyle(muted)
             }
             HStack {
                 Button("Previous") { step = max(0,i-1); trial = nil }.disabled(i == 0)
                 Spacer()
-                Text("\(i+1) / \(line.count)")
+                Text("\(i+1) / \(count)").monospacedDigit()
                 Spacer()
-                if mode == 3 && (correct == false || i+1 == line.count) {
+                if mode == 3 && (correct == false || i+1 == count) {
                     Button("Retry") { reset() }
                 } else {
-                    Button("Next") { step = i+1; trial = nil }.disabled(i+1 >= line.count || correct != true)
+                    Button("Next") { step = i+1; trial = nil }.disabled(i+1 >= count || correct != true)
                 }
             }.buttonStyle(.bordered)
         }

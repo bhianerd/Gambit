@@ -141,3 +141,29 @@ enum Attempt {
         return solved && moves.count == puzzle.steps.count
     }
 }
+
+// What a player may revisit. Today's puzzles, and the friend's moves for any day,
+// stay hidden until the player has finished that day's own set.
+enum Review {
+    static func days(mine: Record, today: Int, bank: Int = Schedule.sets.count) -> [Int] {
+        let finished = mine.scores[today] != nil
+        return mine.scores.keys.filter { day in
+            guard day >= 0, day <= today else { return false }
+            if day == today { return true }
+            // The bank repeats. An old day that shares today's puzzles waits until today is done.
+            return finished || (today - day) % bank != 0
+        }.sorted(by: >)
+    }
+    static func mine(_ record: Record, day: Int, index: Int) -> [String] {
+        guard record.scores[day] != nil, let lines = record.attempts?[day], lines.indices.contains(index) else { return [] }
+        return lines[index]
+    }
+    static func friend(_ friend: Record, mine: Record, day: Int, index: Int) -> [String] {
+        guard mine.scores[day] != nil, friend.scores[day] != nil,
+              let lines = friend.attempts?[day], lines.indices.contains(index) else { return [] }
+        return lines[index]
+    }
+    static func solution(_ puzzle: Tactic, mine: Record, day: Int) -> [String] {
+        mine.scores[day] == nil ? [] : puzzle.steps.map { $0.answers[0] }
+    }
+}

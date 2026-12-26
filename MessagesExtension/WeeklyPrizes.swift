@@ -23,7 +23,7 @@ struct WeeklyPrizes {
         for week in weeks where saved[week] == nil { saved[week] = -1 }
         if saved != receipts { defaults.set(saved, forKey:key) }
     }
-    // Original eight receipt IDs stay valid. Each base card has one chance in 100.
+    // Original receipt IDs stay valid. Each of these 15 cards has a one-in-five chance of alternate art.
     static let alternateIDs = [0,1,2,3,8,9,10,11,12,13,4,5,6,64,65]
     static func base(_ slot: Int) -> Int {
         (100..<115).contains(slot) ? alternateIDs[slot-100] : slot
@@ -33,9 +33,147 @@ struct WeeklyPrizes {
         return roll
     }
     static let packs = ["Knight Courier", "Midnight Gambit", "Royal Revelry", "Courtyard Clash"]
-    static let pools = [[1, 3, 5, 7, 11, 14, 17, 19, 21, 23, 26, 28, 31, 35, 41, 44, 48, 56, 64, 66, 68, 70, 72, 74, 77, 79, 84, 87, 90, 115, 117, 119, 121, 123, 125, 127, 129, 131, 133, 135, 137, 139], [2, 4, 6, 9, 13, 15, 18, 20, 22, 25, 27, 29, 32, 36, 42, 47, 51, 60, 65, 67, 69, 71, 73, 76, 78, 81, 86, 89, 116, 118, 120, 122, 124, 126, 128, 130, 132, 134, 136, 138], [0, 10, 16, 30, 34, 38, 40, 45, 49, 52, 54, 57, 59, 62, 75, 82, 85, 91, 93, 95, 97, 99, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159, 161, 163], [8, 12, 24, 33, 37, 39, 43, 46, 50, 53, 55, 58, 61, 63, 80, 83, 88, 92, 94, 96, 98, 140, 142, 144, 146, 148, 150, 152, 154, 156, 158, 160, 162, 164]]
-    static let titles = ["Knight Line", "Opening Bell", "Pocket Queen", "Rook Report", "Bishop Signal", "Castle Post", "Time Trouble", "Check by Mail", "Queen’s Echo", "Chess Clock", "Lost Bishop", "Knight Shift Live", "Blitz Booth", "Queen’s Cut", "Faraway Fort", "Checkmate FM", "Counterplay", "Knight Vision", "Pawn Express", "Palace Tales", "Royal Premiere", "Grandmaster Tour", "Crown Council", "Castle Kitchen", "The Long Game", "Pawn Picnic", "Double Check", "King’s Bench", "Queen’s Choice", "Castle Cafe", "Quiet Move", "Knight Market", "Rook Route", "Pawn Parade", "King’s Court", "Fork Fight", "Knight Games", "Rank and File", "Checkered Path", "Pawn Shop", "Bishop Brunch", "Castle Garden", "Crown Jewels", "Knight Lights", "Royal Rumble", "Castle Quest", "King’s Feast", "Checkmate Club", "Pawn to Queen", "Royal Archive"]
-    static let challenges = ["Call me for a quick chess match. We each get one ridiculous commentary break.", "Send a voice note imitating a mystery animal. I get three guesses.", "Send a tiny portrait of me made from five keyboard symbols.", "Record a weather forecast for the nearest window in your best news voice.", "Describe a movie in four emoji. I’ll send back my guess.", "Write a three-line postcard from a place you made up.", "We each have a minute to find something orange and send a photo.", "Send a photo of one tiny detail. I’ll guess the whole object.", "Send the sound of an everyday object. Let me guess what made it.", "Send a picture of our mornings at the same hour in our own time zones.", "Invent fake directions to the moon. Send them as a voice memo.", "Take a ten-minute call and show each other one thing worth sketching.", "On a call, tell a story one sentence at a time. End with a plot twist.", "Make a ten-second silent movie and let me dub the dialogue.", "On video, build matching towers from whatever is on our desks.", "Host a two-minute radio show over a call. I’ll be the surprise guest.", "Write three trivia questions about us and host a tiny quiz on a call.", "Trade three photos of the same color from our own neighborhoods.", "Send me half a drawing. I’ll finish it and send you the result.", "Trade voice notes to make a bedtime story with a very silly ending.", "Host a video premiere of our two homemade one-minute movies.", "Give each other live tours of our favorite local spots over a call.", "Plan a video game night with a handmade invitation and a prize speech.", "Cook the same recipe on video and give each plate a fancy name.", "Trade a photo a day for a week. Make a shared album with absurd captions.", "Pack a picnic together and draw a treasure map to the spot.", "Walk together until we find two matching things. Take a victory photo.", "Find a park bench and invent the story of how it got there.", "Pick a color each and race to spot five examples on our walk.", "Meet at a cafe and draw each other on napkins without lifting the pen.", "Take a five-minute silent walk and compare what we noticed.", "Visit a market and find the funniest-shaped fruit together.", "Take turns picking the next turn on a short neighborhood walk.", "Make a shadow animal together and photograph the result.", "Draw a tiny chalk maze together on a permitted sidewalk.", "Meet up and make faces on our plates using fruit.", "Race two paper boats in a basin. Give the winner a grand title.", "Visit a library and pick a book for each other by cover alone.", "Find a mural together and recreate one of the poses.", "Browse a thrift shop together and find the most mysterious object.", "Make pancakes together in the shape of our initials.", "Go to a garden and sketch the same leaf from opposite sides.", "Build a tiny tabletop museum together and give each other a tour.", "Take an evening stroll together and photograph three colorful lights.", "Host a living-room tournament with three silly games and a paper trophy.", "Plan a half-day adventure with three mystery stops and a shared snack.", "Cook a themed dinner together and make a hand-lettered menu.", "Host a game afternoon together and design a team flag.", "Build a blanket city together and watch a movie from inside it.", "Spend an afternoon making a scrapbook page about our best adventure."]
+    static let pools = [[1, 3, 5, 11, 14, 17, 19, 21, 23, 26, 28, 31, 35, 41, 44, 48, 56, 64, 66, 68, 70, 72, 74, 77, 79, 84, 87, 90, 99, 115, 117, 119, 121, 123, 125, 127, 129, 131, 133, 135, 137, 139], [2, 4, 6, 9, 13, 15, 18, 20, 22, 25, 27, 29, 32, 36, 42, 47, 51, 60, 65, 67, 69, 71, 73, 76, 78, 81, 86, 89, 98, 116, 118, 120, 122, 124, 126, 128, 130, 132, 134, 136, 138], [0, 10, 16, 30, 34, 38, 40, 45, 49, 52, 54, 57, 59, 62, 75, 82, 85, 91, 93, 95, 97, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159, 161, 163], [7, 8, 12, 24, 33, 37, 39, 43, 46, 50, 53, 55, 58, 61, 63, 80, 83, 88, 92, 94, 96, 140, 142, 144, 146, 148, 150, 152, 154, 156, 158, 160, 162, 164]]
+    static let titles = ["Mirror Match", "Coffee Gambit", "Pocket Queen", "Dark Square", "Bishop Signal", "Castle Post", "Time Trouble", "Check by Mail", "Queen’s Echo", "Chess Clock", "Lost Bishop", "Pawn Pitch", "Blitz Booth", "Queen’s Cut", "Rook Riddle", "Checkmate FM", "Counterplay", "Knight Vision", "Pawn Express", "Palace Tales", "Royal Premiere", "Grandmaster Class", "Crown Council", "Castle Library", "The Long Game", "Bishop Brunch", "Double Check", "King’s Bench", "Pawn Census", "Spectator Seats", "Quiet Move", "Knight Market", "Rook Route", "Pawn Parade", "King’s Court", "Fork Fight", "Knight Games", "Rank and File", "Checkered Path", "Pawn Shots", "Pawn Picnic", "Castle Garden", "Crown Jewels", "Knight Lights", "Pawn Sprout", "Castle Quest", "King’s Feast", "Checkmate Club", "Castle Builders", "Royal Archive"]
+    static let challenges = ["Send a selfie recreating the face of the last emoji you used.", "Send a voice note doing your best impression of me ordering coffee. I rate it out of ten.", "Send a tiny portrait of me made from five keyboard symbols.", "Write a two-sentence horror story about your sock drawer. I reply with the sequel.", "Describe a movie in four emoji. I’ll send back my guess.", "Write a three-line postcard from a place you made up.", "We each have a minute to find something orange and send a photo.", "Send a photo of one tiny detail. I’ll guess the whole object.", "Send the sound of an everyday object. Let me guess what made it.", "Send a picture of our mornings at the same hour in our own time zones.", "Invent fake directions to the moon. Send them as a voice memo.", "Pick a random object near you. Pitch it to me as a startup in one voice note.", "On a call, tell a story one sentence at a time. End with a plot twist.", "Make a ten-second silent movie and let me dub the dialogue.", "Text me a riddle. If I solve it, I send the next one.", "Host a two-minute radio show over a call. I’ll be the surprise guest.", "Write three trivia questions about us and host a tiny quiz on a call.", "Trade three photos of the strangest things in our neighborhoods. Vote on a winner.", "Send me half a drawing. I’ll finish it and send you the result.", "Trade voice notes to make a bedtime story with a very silly ending.", "Make one-minute movies with the same title. Host a video premiere with snacks and reviews.", "Teach each other a skill on video in 20 minutes. End with a tiny graduation.", "Plan a video game night with a handmade invitation and a prize speech.", "Read the same short story this week. Hold a two-person book club call with snacks.", "Trade a photo a day for a week. Make a shared album with absurd captions.", "Make pancakes together in the shape of our initials.", "Walk together until we find two matching things. Take a victory photo.", "Find a park bench and invent the story of how it got there.", "Count dogs on a short walk. Closest guess picks dessert.", "Sit somewhere busy and invent kind backstories for three strangers.", "Take a five-minute silent walk and compare what we noticed.", "Visit a market and find the funniest-shaped fruit together.", "Take turns picking the next turn on a short neighborhood walk.", "Make a shadow animal together and photograph the result.", "Draw a tiny chalk maze together on a permitted sidewalk.", "Meet up and make faces on our plates using fruit.", "Learn a board or card game neither of us has played. Play best of three.", "Visit a library and pick a book for each other by cover alone.", "Find a mural together and recreate one of the poses.", "Take four timer photos in a row, each with a different emotion.", "Pack a picnic together and draw a treasure map to the spot.", "Go to a garden and sketch the same leaf from opposite sides.", "Build a tiny tabletop museum together and give each other a tour.", "Take an evening stroll together and photograph three colorful lights.", "Plant something small together. Name it and set a date to check on it.", "Spend a day as tourists in our own town. Map, snacks and one souvenir each.", "Cook a themed dinner together and make a hand-lettered menu.", "Host a game afternoon together and design a team flag.", "Spend an afternoon building something together: a birdhouse, a puzzle or a cake tower.", "Spend an afternoon making a scrapbook page about our best adventure."]
+    static let flavors = ["The board flipped. So did my face.", "Opened with a latte. Blundered the oat milk.", "Royalty, now in travel size.", "Something moved on h8. It wasn’t a piece.", "Four symbols. One long diagonal of meaning.", "Greetings from a square that isn’t on the board.", "Sixty seconds left. No increment.", "The knight sent a close-up. It’s a hoof.", "She heard a clink and resigned on the spot.", "Your move. My morning.", "Took the long diagonal. Ended up in orbit.", "Seeking funding. Will promote.", "One sentence a move. No takebacks.", "The director’s cut runs exactly ten seconds.", "What moves straight and never answers? Me.", "All rooks, all the time.", "Know your opponent. Then quiz them.", "Seen within an L-shaped radius.", "Half the pieces. Twice the drama.", "Once upon a time, the king castled into bed.", "Red carpet. Two seats. Zero critics.", "Lesson one: the student sets up the board.", "The council voted. Snacks passed unanimously.", "Quiet in the tower. We’re on chapter two.", "Seven days. Seven moves. One album.", "Flipped on the diagonal. Served on the square.", "Two of a kind. Both of us saw it.", "Reserved for royalty and pigeons.", "Counted every dog. Lost count at the corgi.", "Front-row seats. Everyone’s a grandmaster here.", "No talking. The board can hear you.", "The produce aisle has been forked.", "Left, right or straight. Mostly straight.", "The shadow pawn promoted to rabbit.", "Chalk lines only. Permission granted.", "Two forks. One plate. A masterpiece.", "New board. New rules. Same rivalry.", "Judged entirely by the cover. As intended.", "Strike a pose. Hold it for forty moves.", "Four frames. Four very different pawns.", "X marks the square. Bring napkins.", "Same leaf. Opposite colors.", "Admission is free. The gift shop is a drawer.", "The board looks better lit.", "Started on rank two. Growing toward eight.", "Tourists in our own kingdom.", "Menu in calligraphy. Dessert in ink.", "Our flag. Our rules. Our trophy.", "One afternoon. One very tall project.", "Every great game deserves a record."]
+    static let topics = ["Make plans", "Mischief", "Mischief", "Mischief", "Mischief", "Mischief", "Mischief", "Make plans", "Favors", "Mischief", "Favors", "Mischief", "Mischief", "Mischief", "Mischief", "Counters", "Make plans", "Mischief", "Mischief", "Mischief", "Mischief", "Mischief", "Mischief", "Mischief", "Favors", "Favors", "Mischief", "Favors", "Favors", "Mischief", "Favors", "Mischief", "Mischief", "Favors", "Favors", "Favors", "Mischief", "Favors", "Favors", "Favors", "Favors", "Mischief", "Favors", "Make plans", "Favors", "Make plans", "Make plans", "Counters", "Mischief", "Make plans", "Make plans", "Counters", "Make plans", "Make plans", "Favors", "Make plans", "Favors", "Make plans", "Make plans", "Make plans", "Favors", "Make plans", "Make plans", "Make plans", "Long distance", "Long distance", "Long distance", "Long distance", "Long distance", "Long distance", "Long distance", "Long distance", "Long distance", "Long distance", "Long distance", "Favors", "Long distance", "Counters", "Counters", "Long distance", "Make plans", "Long distance", "Make plans", "Make plans", "Counters", "Make plans", "Counters", "Long distance", "Counters", "Counters", "Counters", "Make plans", "Make plans", "Make plans", "Make plans", "Make plans", "Make plans", "Make plans", "Make plans", "Make plans"]
+    static let descriptions = [
+        "Fork Service. The knight ordered two mains. We’re going out to eat. Order for each other, allergies respected.",
+        "Blunder Hotline. Your queen has blocked your number. Leave me a voicemail reporting your last mistake as breaking news.",
+        "Pawn Star. Dropped one single. Promoted to queen. I pick your stage name. Give me a ten-second award speech.",
+        "Castle Listing. Two beds. Zero escape squares. Sell me your couch like it’s a luxury penthouse. Show the views.",
+        "Knight School. Graduated with straight L’s. Teach me something in 30 seconds. I get to ring the school bell.",
+        "Bishop’s Receipt. I wrote off the entire diagonal. Read your last grocery receipt to me like a breakup letter.",
+        "Royal Roast. Heavy is the head that lost in six. Give my shoes a one-star review. I get a rebuttal.",
+        "The Coronation. The crowd goes mild. Invent a holiday for us. Pick a date and start one absurd tradition.",
+        "Passing Pawn. Ran past the sign that said STOP. On your way over, pick up my usual snack. I’ll cover it.",
+        "Queen’s Gambed. She sacrificed her alarm for nine more minutes. For one minute, answer my questions like royalty under oath.",
+        "Rook Ride. The meter runs in straight lines. Walk me home after our next hangout. I pick the scenic route.",
+        "Slant Forecast. A 90% chance of sideways rain. Send me the weather forecast from inside your fridge.",
+        "Air Horse. Landing gear moves in an L. Give a safety briefing before either of us sits down.",
+        "Witness Protection. The king is a very convincing lamp. I give you an alias. Stay undercover for our next three texts.",
+        "Heavy Promotion. Nobody mentioned how much the crown weighs. Pitch me a promotion for the least useful thing you own.",
+        "Denied. My lawyer says absolutely not. Cancel the card you just got. Send this as the ruling.",
+        "Moat Float. The castle came with a water feature. Take drinks to the nearest water and stay until we spot a dog.",
+        "Side Profile. The camera added ten diagonals. I pick a celebrity. Recreate their profile pic with household junk.",
+        "Horse Whisperer. The audiobook is just coconut noises. Send a voice note neighing a hit song. I get three guesses.",
+        "Studio Pawn. One square. Plenty of natural light. Record my walk-on music using only kitchen utensils.",
+        "Drama Queen. She died in act one and took six bows. I pick a boring text. Perform it like the end of a soap opera.",
+        "Corner Kick. The rook has been training here all game. Commentate on me making a snack like it’s a cup final.",
+        "Holy Smoke. Made a whole rook disappear. Mostly mine. Give the last thing you burned a proper eulogy.",
+        "Night Patrol. The hoofprints are coming from inside the house. Report suspicious activity in your kitchen. Interview the spoon.",
+        "Check, Please. His Majesty forgot his royal wallet. Ice cream this week. You’re buying my scoop.",
+        "One Small Step. One giant leap would be illegal. Keep me company for the first ten minutes of a chore I hate.",
+        "Disco Check. She can move in every direction but on beat. I control the music for one song. You supply the choreography.",
+        "Open File. The door was open. He went through the wall. Find that link I keep asking you for. Pin it for both of us.",
+        "Sunday School. Nobody passed the straight-line test. Teach me your easiest dinner and stay until I get it right.",
+        "Unstable. Three legs over the edge. Still theory. Stack five random things. Give me a tour before they fall.",
+        "King of Cushions. The throne has swallowed another remote. Set up the sofa for movie night. I want the good pillow.",
+        "Pawn Portrait. The artist added a chin for free. Draw me with your eyes shut. Sign it like it’s worth millions.",
+        "Wrong Number. Sorry, this is the other queen. Call me as a wrong number. Keep me on the line for a minute.",
+        "Castle Tax. Windows are charged by the square. You’re on coffee duty next time. I’ll bring pastries.",
+        "Bishop Pair. They have never once stood on the same color. Come with me on one dull errand. You get full aux rights.",
+        "Knight Shift. His band only plays covers of Neighoncé. Take the late shift. Help me pick tomorrow’s outfit tonight.",
+        "Participation King. Survived by being legally uncatchable. Make me a trophy for a skill I absolutely do not have.",
+        "Pawn Break. Wakes up only for en passant. Pull me away from my desk for a ten-minute snack break.",
+        "Royal Flush. The palace roof is technically a sieve. I cook. You take the dishes, including the scary pan.",
+        "Tower Control. Permission denied. Tower took off anyway. I pick the day. You find a place that actually takes bookings.",
+        "Fast Bishop. Ran a mile. Ended up one block over. Save me a seat and guard it like your life depends on it.",
+        "Trojan Who?. The moustache fooled absolutely everyone. Hide an awful pun in our chat today. I have to catch it.",
+        "Deep Blue. The engine has entered the kiddie pool. Make me a three-song playlist to get through a rough morning.",
+        "Bait Taken. The worm was worth nine points. Pick a new snack each. Blind taste test. Loser does cleanup.",
+        "Bench Bishop. All that training and still no lateral movement. Be my practice audience for five minutes. Ask one hard question.",
+        "Photo Finish. Lost by a nose. A very large nose. Race to find the worst souvenir in town. Photos only.",
+        "Missing Crown. Last seen directly above the eyebrows. Hit a thrift shop. Find each other an outfit fit for a royal scandal.",
+        "Double Trouble. There are two defendants now. Play this back. Whatever you asked me to do, we do together.",
+        "Stand-Up Tower. His delivery is a little wooden. You owe me one minute of stand-up about a topic I choose.",
+        "Skewer Special. Chef says the king comes off first. Make dinner together. Everything has to fit on a stick.",
+        "Offside. The referee is still looking for the rulebook. Try a sport we’re both bad at. First to score invents a rule.",
+        "Emergency Exit. The door was here all along. Swap a public dare for a private performance just for you.",
+        "Gravity Gambit. Traded material for a closer look at the rug. Meet at a park. Make paper planes and settle who flies farther.",
+        "Queen’s English. Today’s lesson is the royal we. Make tea and argue over which biscuit would survive a shipwreck.",
+        "Rocket Rook. Three, two, one, file A. Find us a free thing to do this weekend. Send two options.",
+        "Stable Income. Rent is due in carrots. Ten minutes, $5 each. Find each other a gift in the same store.",
+        "Dear Opponent. The surrender letter has a typo. We play on. Send me a pep talk I can play before my next big thing.",
+        "Hold Music. Your promotion is important to us. Play a song each on our next walk. No skips, even the long intro.",
+        "Royal Blueprint. Commissioned a palace. Got a hat. Plan a day out together using only places one of us has never been.",
+        "Tower Defense. A staring contest between buildings. Build a blanket fort. Order takeout and eat inside.",
+        "Best Supporting. Was in the background for 38 moves. Help me rehearse one awkward call. You play the other person.",
+        "Parking Ticket. Parked across three squares and a sidewalk. Park a mile early and walk the rest together. Bring snacks.",
+        "King Size Solo. The national anthem has a kazoo break. Sing a duet with me. Whoever cracks first sings both parts.",
+        "Queen’s Carriage. Five stars. Driver survived the opening. Hop on a bus together for three stops. Explore wherever we land.",
+        "Castle Siesta. Drawbridge up. Do not disturb. Fifteen-minute call this week. No agenda. Pajamas encouraged.",
+        "Flying Bishop. The diagonal goes all the way to departures. Give me a video tour of your block. I’ll show you mine.",
+        "Hay Cuisine. Farm to table in a single leap. Cook the same recipe on video. Compare the damage.",
+        "Panic at the Board. The king has requested a stunt double. Play an online horror game with me. First scream picks round two.",
+        "Promote Me. Pulled a queen out of a very small hat. Swap résumés on a call and interview each other for fake jobs.",
+        "Palace Break. The getaway driver is a pawn. Video lunch tomorrow. Both of us eat away from our desks.",
+        "Cold Case. Detective found two fingerprints and a draw. Find an unsolved mystery online. Call me with your wildest theory.",
+        "Diagonal Disco. Two left feet. Both on dark squares. Build a shared dance playlist live. Take turns adding songs.",
+        "Sea Horse. Technically this is a different sport. Watch an ocean livestream with me. Name every fish that passes.",
+        "Royal Photobomb. The pawn asked for one nice picture. Join a video call disguised as me. I’ll come as you.",
+        "Tiny Tackle. Wanted a minnow. Hooked the monarchy. Play online mini golf with me. Loser records a concession speech.",
+        "Carry Job. The rest of the team is marked fragile. Help carry my groceries. Take first pick of the snacks.",
+        "Rook Sprint. The finish line is around a corner. Disaster. Set a five-minute timer on video. Race to clear our desks.",
+        "Reverse. Read the fine print backwards. Nice try. You do the dare you just sent me.",
+        "Rain Check. Delayed by one small moon. Move this plan by one week. Send me two new times.",
+        "Hide the King. He wore a napkin. The rook saw everything. Hide an object in your video background. I get ten questions.",
+        "Last Rank FC. A promotion decided on penalties. Take a ball to the park. Make goalposts out of our shoes.",
+        "Queen’s Quarters. The guest room is also the dungeon. Swap room tours on video. Pick one thing for each other to move.",
+        "Leaning Tower. The architect blames the time control. Build rival towers out of snacks. Eat the loser.",
+        "Expense Report. All 64 squares were a business trip. Split one ridiculous dessert. Rate it like we’re expensing it.",
+        "House Rules. The student writes the exam. I’ll do your dare, but I get to pick the props and the music.",
+        "King’s Gambit. Traded the royal budget for crayons. Flip a coin for every decision on our next hangout. Best of one.",
+        "First Move. After you, your majesty. Show me how it’s done first. Then I’ll take my turn.",
+        "Queen Live. Sold out the stadium. Captured the band. Host a private karaoke call. We each get one veto and one encore.",
+        "Takeout Clause. Delivery beats chivalry. Swap cooking duty for takeout. We each cover our own order.",
+        "Secret Veto. A very classified objection. I veto one detail of your plan. You get to replace it.",
+        "Plot Twist. Nobody read act two. Keep the date. Swap who plans the whole thing.",
+        "Banquet Blitz. The king has eaten both clocks. Cook a three-course meal together using only convenience store food.",
+        "People’s Pawn. Won by a landslide of eight tiny votes. Swap hometown tours. Show me a place you loved as a kid, then mine.",
+        "Royal Ball. Strict dress code. No square dancing. Learn one dance together tonight. Film the first and last attempts.",
+        "Fort Kickback. No bishops allowed without a password. Host a pajama premiere. Make tickets, popcorn and a terrible trailer.",
+        "The Grand Diagonal. The understudy stole the entire show. Draw a line across town. Spend Saturday hitting three stops on it.",
+        "Knight Out. The horse booked a table for two knights. Plan our next night out. Tell me only when and what shoes to wear.",
+        "Universe Champion. Earth conceded. Mars wants a rematch. Hold a tiny Olympics. We each invent two events and make a medal.",
+        "Promotion Party. Even the captured pieces got wristbands. Celebrate a win we never toasted. Pick a night and make a cake.",
+        "Royal Collection. The museum had to add a new wing. Recreate an old photo of us. Match the clothes, pose and bad hair.",
+        "Fork Service. The knight ordered two mains. We’re going out to eat. Order for each other, allergies respected.",
+        "Blunder Hotline. Your queen has blocked your number. Leave me a voicemail reporting your last mistake as breaking news.",
+        "Pawn Star. Dropped one single. Promoted to queen. I pick your stage name. Give me a ten-second award speech.",
+        "Castle Listing. Two beds. Zero escape squares. Sell me your couch like it’s a luxury penthouse. Show the views.",
+        "Passing Pawn. Ran past the sign that said STOP. On your way over, pick up my usual snack. I’ll cover it.",
+        "Queen’s Gambed. She sacrificed her alarm for nine more minutes. For one minute, answer my questions like royalty under oath.",
+        "Rook Ride. The meter runs in straight lines. Walk me home after our next hangout. I pick the scenic route.",
+        "Slant Forecast. A 90% chance of sideways rain. Send me the weather forecast from inside your fridge.",
+        "Air Horse. Landing gear moves in an L. Give a safety briefing before either of us sits down.",
+        "Witness Protection. The king is a very convincing lamp. I give you an alias. Stay undercover for our next three texts.",
+        "Knight School. Graduated with straight L’s. Teach me something in 30 seconds. I get to ring the school bell.",
+        "Bishop’s Receipt. I wrote off the entire diagonal. Read your last grocery receipt to me like a breakup letter.",
+        "Royal Roast. Heavy is the head that lost in six. Give my shoes a one-star review. I get a rebuttal.",
+        "Castle Siesta. Drawbridge up. Do not disturb. Fifteen-minute call this week. No agenda. Pajamas encouraged.",
+        "Flying Bishop. The diagonal goes all the way to departures. Give me a video tour of your block. I’ll show you mine."
+]
+    static let finishes = ["Satin", "Satin", "Satin", "Satin", "Silver", "Silver", "Silver", "Ghost", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Ultimate", "Prism", "Starlight", "Sunburst", "Ghost", "Ultimate", "Prism", "Starlight", "Sunburst", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Silver", "Silver", "Silver", "Silver", "Silver"] + ["Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Silver", "Silver", "Silver", "Silver", "Silver", "Prism", "Prism", "Prism", "Prism", "Prism", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Silver", "Silver", "Silver", "Silver", "Silver", "Prism", "Prism", "Prism", "Prism", "Prism"]
+    enum Mode: String { case remote = "REMOTE", inPerson = "IN PERSON", either = "EITHER" }
+    // Matches the mode printed on each original card. Expansion cards 101-125 are remote, 126-150 in person.
+    private static let printedModes = Array("PREEEEEPPEPREEEEPEREEEERPEEEEEPERPPEEPPEPEEPEPPEEPPEPEEPREEPEPEPRRRRRRRRRRRPREERPRPPEEEREEEPPPPPPEEE")
+    static func mode(_ id: Int) -> Mode {
+        let i = base(id)
+        if i >= 115 { return i < 140 ? .remote : .inPerson }
+        switch printedModes[i] { case "R": return .remote; case "P": return .inPerson; default: return .either }
+    }
+    // The first two packs are played remotely, the last two in person.
+    static func packFits(_ pack: Int, _ id: Int) -> Bool { mode(id) != (pack < 2 ? .inPerson : .remote) }
+    static func topic(_ id: Int) -> String {
+        id >= 115 ? (id < 140 ? "Long distance" : "Make plans") : topics[base(id)]
+    }
+    static func caption(_ id: Int) -> String {
+        guard id >= 115 else { return descriptions[id] }
+        let k = id - 115
+        return titles[k] + ". " + flavors[k] + " " + challenges[k]
+    }
     static func tier(_ i:Int) -> Int {
         if i >= 115 { let k = (i-115)%25; return k < 15 ? 0 : k < 20 ? 1 : 2 }
         return i == 7 || i >= 91 ? 2 : ((4...6).contains(i) || i >= 64 ? 1 : 0)
@@ -99,44 +237,69 @@ private struct PrizeLoop: UIViewRepresentable {
     }
 }
 
-// Expansion cards reuse the original illustrated scene windows and game palette.
-private func cardImage(_ id:Int) -> UIImage {
+// Expansion cards are drawn on frames cut from the original art (Tools/card_frames.py):
+// the same border, title bar, label strip and foil, with a scene window from an original card.
+@MainActor private var cardCache: [Int:UIImage] = [:]
+
+@MainActor func cardImage(_ id:Int) -> UIImage {
     if id < 115 { return UIImage(named:"Prize\(id)") ?? UIImage() }
+    if let cached = cardCache[id] { return cached }
+    let image = expansionCard(id)
+    cardCache[id] = image
+    return image
+}
+
+private func expansionCard(_ id:Int) -> UIImage {
     let k = id-115
-    let size = CGSize(width:380,height:528)
-    let ink = UIColor(red:0.16,green:0.13,blue:0.23,alpha:1)
-    let mint = UIColor(red:0.42,green:0.83,blue:0.73,alpha:1)
-    let paper = UIColor(red:1,green:0.97,blue:0.88,alpha:1)
-    let doodle = false
     let tier = WeeklyPrizes.tier(id)
-    let accent = [mint,UIColor.systemTeal,UIColor.systemOrange][tier]
-    let scene = [64, 18, 31, 11, 41, 56, 54, 70, 19, 65, 12, 32, 20, 13, 59, 87, 4, 73, 36, 23, 94, 92, 97, 66, 99, 0, 50, 44, 26, 33, 16, 55, 10, 17, 58, 38, 52, 28, 45, 46, 49, 53, 39, 57, 7, 95, 91, 96, 30, 98][k]
-    return UIGraphicsImageRenderer(size:size).image { context in
-        func box(_ rect:CGRect,_ color:UIColor,_ radius:CGFloat) {
-            color.setFill()
-            UIBezierPath(roundedRect:rect,cornerRadius:radius).fill()
+    let size = CGSize(width:380,height:528)
+    let ink = UIColor(red:0.153,green:0.125,blue:0.212,alpha:1)
+    let paper = UIColor(red:1,green:0.96,blue:0.85,alpha:1)
+    let scene = [1, 62, 31, 79, 41, 56, 54, 70, 19, 65, 12, 14, 20, 13, 89, 87, 4, 73, 36, 23, 94, 84, 97, 18, 99, 49, 50, 44, 8, 60, 16, 55, 10, 17, 58, 38, 86, 28, 45, 2, 0, 53, 39, 57, 25, 95, 91, 96, 82, 98][k]
+    func gradient(_ colors:[UIColor],_ rect:CGRect,horizontal:Bool) -> UIColor {
+        let image = UIGraphicsImageRenderer(size:rect.size).image { context in
+            let space = CGColorSpaceCreateDeviceRGB()
+            let g = CGGradient(colorsSpace:space,colors:colors.map(\.cgColor) as CFArray,locations:nil)!
+            context.cgContext.drawLinearGradient(g,start:.zero,end:horizontal ? CGPoint(x:rect.width,y:0) : CGPoint(x:0,y:rect.height),options:[])
         }
-        func label(_ text:String,_ y:CGFloat,_ h:CGFloat,_ font:CGFloat,_ color:UIColor) {
-            let paragraph = NSMutableParagraphStyle()
-            paragraph.alignment = .center
-            let face = UIFont.boldSystemFont(ofSize:font)
-            (text as NSString).draw(in:CGRect(x:26,y:y,width:328,height:h),withAttributes:[.font:UIFont(descriptor:face.fontDescriptor.withDesign(doodle ? .rounded : .default) ?? face.fontDescriptor,size:font),.foregroundColor:color,.paragraphStyle:paragraph])
+        return UIColor(patternImage:image)
+    }
+    func text(_ string:String,_ rect:CGRect,_ font:UIFont,_ color:UIColor,align:NSTextAlignment = .center,kern:CGFloat = 0,center:Bool = true) {
+        let paragraph = NSMutableParagraphStyle()
+        paragraph.alignment = align
+        paragraph.lineBreakMode = .byWordWrapping
+        let attributes:[NSAttributedString.Key:Any] = [.font:font,.foregroundColor:color,.paragraphStyle:paragraph,.kern:kern]
+        let value = NSAttributedString(string:string,attributes:attributes)
+        let bounds = value.boundingRect(with:CGSize(width:rect.width,height:.greatestFiniteMagnitude),options:[.usesLineFragmentOrigin],context:nil)
+        let y = center ? rect.midY - ceil(bounds.height)/2 : rect.minY
+        value.draw(with:CGRect(x:rect.minX,y:y,width:rect.width,height:ceil(bounds.height)),options:[.usesLineFragmentOrigin],context:nil)
+    }
+    let format = UIGraphicsImageRendererFormat.default()
+    format.scale = 2
+    return UIGraphicsImageRenderer(size:size,format:format).image { context in
+        if let art = UIImage(named:"Prize\(scene)")?.cgImage, art.width == 760,
+           let window = art.cropping(to:CGRect(x:56,y:168,width:648,height:394)) {
+            UIImage(cgImage:window).draw(in:CGRect(x:28,y:84,width:324,height:197))
         }
-        box(CGRect(origin:.zero,size:size),ink,30)
-        box(CGRect(x:6,y:6,width:368,height:516),accent,27)
-        box(CGRect(x:14,y:14,width:352,height:500),paper,20)
-        if !doodle { box(CGRect(x:25,y:24,width:330,height:48),ink,10) }
-        label(WeeklyPrizes.titles[k],34,36,24,doodle ? ink : paper)
-        let rect = CGRect(x:25,y:80,width:330,height:204)
-        context.cgContext.saveGState()
-        UIBezierPath(roundedRect:rect,cornerRadius:doodle ? 18 : 3).addClip()
-        UIImage(named:"Prize\(scene)")?.draw(in:CGRect(origin:.zero,size:size))
-        context.cgContext.restoreGState()
-        box(CGRect(x:25,y:295,width:330,height:30),accent,9)
-        let mode = k < 25 ? "REMOTE" : "IN PERSON"
-        label(["COMMON","RARE","LEGENDARY"][tier] + "    ·    " + mode + "    /    " + String(k+101),302,24,13,ink)
-        label(WeeklyPrizes.challenges[k],350,125,19,ink)
-        label(doodle ? "Daily Doodle Club  ·  02" : "GAMBIT  /  02",480,24,13,ink)
+        UIImage(named:"CardFrame\(tier)")?.draw(in:CGRect(origin:.zero,size:size))
+        let title = WeeklyPrizes.titles[k]
+        var titleFont = UIFont.systemFont(ofSize:27,weight:.bold)
+        while (title as NSString).size(withAttributes:[.font:titleFont]).width > 296 && titleFont.pointSize > 18 {
+            titleFont = titleFont.withSize(titleFont.pointSize-1)
+        }
+        let titleRect = CGRect(x:40,y:24,width:300,height:48)
+        let titleColor = [paper,
+                          gradient([UIColor(red:0.93,green:0.97,blue:1,alpha:1),UIColor(red:0.66,green:0.76,blue:0.88,alpha:1)],CGRect(x:0,y:0,width:380,height:72),horizontal:false),
+                          gradient([UIColor(red:1,green:0.72,blue:0.92,alpha:1),UIColor(red:0.80,green:0.70,blue:1,alpha:1),UIColor(red:1,green:0.93,blue:0.70,alpha:1)],CGRect(x:0,y:0,width:380,height:72),horizontal:true)][tier]
+        text(title,titleRect,titleFont,titleColor)
+        let mode = WeeklyPrizes.mode(id).rawValue
+        text(["COMMON","RARE","LEGENDARY"][tier],CGRect(x:33,y:299,width:160,height:20),.systemFont(ofSize:12.5,weight:.bold),ink,align:.left,kern:1.7)
+        text("\(mode) / \(k+101)",CGRect(x:150,y:299,width:153,height:20),.systemFont(ofSize:10.5,weight:.bold),ink,align:.right,kern:1.3)
+        text(WeeklyPrizes.flavors[k],CGRect(x:34,y:326,width:312,height:48),.systemFont(ofSize:14.5),ink)
+        text(WeeklyPrizes.challenges[k],CGRect(x:36,y:378,width:308,height:tier == 2 ? 72 : 80),.systemFont(ofSize:16.5,weight:.bold),ink)
+        if tier < 2 {
+            text("GAMBIT / 02",CGRect(x:90,y:477,width:200,height:18),.systemFont(ofSize:11,weight:.bold),ink,kern:2.6)
+        }
     }
 }
 
@@ -272,133 +435,18 @@ struct WinnerShelf: View {
     let chat: String
     let send: (Int) -> Void
     @State private var receipts: [String:Int] = [:]
-    @State private var expanded = false
+    @State private var expanded: Bool
     @State private var selected: Int?
+    init(chat: String, expanded: Bool = false, selected: Int? = nil, send: @escaping (Int) -> Void) {
+        self.chat = chat
+        self.send = send
+        _expanded = State(initialValue:expanded)
+        _selected = State(initialValue:selected)
+    }
     @Environment(\.accessibilityReduceMotion) private var reduce
     @State private var played: [String:Int] = [:]
     @State private var pack = 0
-    private let topics = ["Make plans", "Mischief", "Mischief", "Mischief", "Mischief", "Mischief", "Mischief", "Make plans", "Favors", "Mischief", "Favors", "Mischief", "Mischief", "Mischief", "Mischief", "Counters", "Make plans", "Mischief", "Mischief", "Mischief", "Mischief", "Mischief", "Mischief", "Mischief", "Favors", "Favors", "Mischief", "Favors", "Favors", "Mischief", "Favors", "Mischief", "Mischief", "Favors", "Favors", "Favors", "Mischief", "Favors", "Favors", "Favors", "Favors", "Mischief", "Favors", "Make plans", "Favors", "Make plans", "Make plans", "Counters", "Mischief", "Make plans", "Make plans", "Counters", "Make plans", "Make plans", "Favors", "Make plans", "Favors", "Make plans", "Make plans", "Make plans", "Favors", "Make plans", "Make plans", "Make plans", "Long distance", "Long distance", "Long distance", "Long distance", "Long distance", "Long distance", "Long distance", "Long distance", "Long distance", "Long distance", "Long distance", "Favors", "Long distance", "Counters", "Counters", "Long distance", "Make plans", "Long distance", "Make plans", "Make plans", "Counters", "Make plans", "Counters", "Long distance", "Counters", "Counters", "Counters", "Make plans", "Make plans", "Make plans", "Make plans", "Make plans", "Make plans", "Make plans", "Make plans", "Make plans"]
-    private let descriptions = [
-        "Fork Service. The knight ordered two mains. We’re going out to eat. Order for each other, allergies respected.",
-        "Blunder Hotline. Your queen has blocked your number. Leave me a voicemail reporting your last mistake as breaking news.",
-        "Pawn Star. Dropped one single. Promoted to queen. I pick your stage name. Give me a ten-second award speech.",
-        "Castle Listing. Two beds. Zero escape squares. Sell me your couch like it’s a luxury penthouse. Show the views.",
-        "Knight School. Graduated with straight L’s. Teach me something in 30 seconds. I get to ring the school bell.",
-        "Bishop’s Receipt. I wrote off the entire diagonal. Read your last grocery receipt to me like a breakup letter.",
-        "Royal Roast. Heavy is the head that lost in six. Give my shoes a one-star review. I get a rebuttal.",
-        "The Coronation. The crowd goes mild. Invent a holiday for us. Pick a date and start one absurd tradition.",
-        "Passing Pawn. Ran past the sign that said STOP. On your way over, pick up my usual snack. I’ll cover it.",
-        "Queen’s Gambed. She sacrificed her alarm for nine more minutes. For one minute, answer my questions like royalty under oath.",
-        "Rook Ride. The meter runs in straight lines. Walk me home after our next hangout. I pick the scenic route.",
-        "Slant Forecast. A 90% chance of sideways rain. Send me the weather forecast from inside your fridge.",
-        "Air Horse. Landing gear moves in an L. Give a safety briefing before either of us sits down.",
-        "Witness Protection. The king is a very convincing lamp. I give you an alias. Stay undercover for our next three texts.",
-        "Heavy Promotion. Nobody mentioned how much the crown weighs. Pitch me a promotion for the least useful thing you own.",
-        "Denied. My lawyer says absolutely not. Cancel the card you just got. Send this as the ruling.",
-        "Moat Float. The castle came with a water feature. Take drinks to the nearest water and stay until we spot a dog.",
-        "Side Profile. The camera added ten diagonals. I pick a celebrity. Recreate their profile pic with household junk.",
-        "Horse Whisperer. The audiobook is just coconut noises. Send a voice note neighing a hit song. I get three guesses.",
-        "Studio Pawn. One square. Plenty of natural light. Record my walk-on music using only kitchen utensils.",
-        "Drama Queen. She died in act one and took six bows. I pick a boring text. Perform it like the end of a soap opera.",
-        "Corner Kick. The rook has been training here all game. Commentate on me making a snack like it’s a cup final.",
-        "Holy Smoke. Made a whole rook disappear. Mostly mine. Give the last thing you burned a proper eulogy.",
-        "Night Patrol. The hoofprints are coming from inside the house. Report suspicious activity in your kitchen. Interview the spoon.",
-        "Check, Please. His Majesty forgot his royal wallet. Ice cream this week. You’re buying my scoop.",
-        "One Small Step. One giant leap would be illegal. Keep me company for the first ten minutes of a chore I hate.",
-        "Disco Check. She can move in every direction but on beat. I control the music for one song. You supply the choreography.",
-        "Open File. The door was open. He went through the wall. Find that link I keep asking you for. Pin it for both of us.",
-        "Sunday School. Nobody passed the straight-line test. Teach me your easiest dinner and stay until I get it right.",
-        "Unstable. Three legs over the edge. Still theory. Stack five random things. Give me a tour before they fall.",
-        "King of Cushions. The throne has swallowed another remote. Set up the sofa for movie night. I want the good pillow.",
-        "Pawn Portrait. The artist added a chin for free. Draw me with your eyes shut. Sign it like it’s worth millions.",
-        "Wrong Number. Sorry, this is the other queen. Call me as a wrong number. Keep me on the line for a minute.",
-        "Castle Tax. Windows are charged by the square. You’re on coffee duty next time. I’ll bring pastries.",
-        "Bishop Pair. They have never once stood on the same color. Come with me on one dull errand. You get full aux rights.",
-        "Knight Shift. His band only plays covers of Neighoncé. Take the late shift. Help me pick tomorrow’s outfit tonight.",
-        "Participation King. Survived by being legally uncatchable. Make me a trophy for a skill I absolutely do not have.",
-        "Pawn Break. Wakes up only for en passant. Pull me away from my desk for a ten-minute snack break.",
-        "Royal Flush. The palace roof is technically a sieve. I cook. You take the dishes, including the scary pan.",
-        "Tower Control. Permission denied. Tower took off anyway. I pick the day. You find a place that actually takes bookings.",
-        "Fast Bishop. Ran a mile. Ended up one block over. Save me a seat and guard it like your life depends on it.",
-        "Trojan Who?. The moustache fooled absolutely everyone. Hide an awful pun in our chat today. I have to catch it.",
-        "Deep Blue. The engine has entered the kiddie pool. Make me a three-song playlist to get through a rough morning.",
-        "Bait Taken. The worm was worth nine points. Pick a new snack each. Blind taste test. Loser does cleanup.",
-        "Bench Bishop. All that training and still no lateral movement. Be my practice audience for five minutes. Ask one hard question.",
-        "Photo Finish. Lost by a nose. A very large nose. Race to find the worst souvenir in town. Photos only.",
-        "Missing Crown. Last seen directly above the eyebrows. Hit a thrift shop. Find each other an outfit fit for a royal scandal.",
-        "Double Trouble. There are two defendants now. Play this back. Whatever you asked me to do, we do together.",
-        "Stand-Up Tower. His delivery is a little wooden. You owe me one minute of stand-up about a topic I choose.",
-        "Skewer Special. Chef says the king comes off first. Make dinner together. Everything has to fit on a stick.",
-        "Offside. The referee is still looking for the rulebook. Try a sport we’re both bad at. First to score invents a rule.",
-        "Emergency Exit. The door was here all along. Swap a public dare for a private performance just for you.",
-        "Gravity Gambit. Traded material for a closer look at the rug. Meet at a park. Make paper planes and settle who flies farther.",
-        "Queen’s English. Today’s lesson is the royal we. Make tea and argue over which biscuit would survive a shipwreck.",
-        "Rocket Rook. Three, two, one, file A. Find us a free thing to do this weekend. Send two options.",
-        "Stable Income. Rent is due in carrots. Ten minutes, $5 each. Find each other a gift in the same store.",
-        "Dear Opponent. The surrender letter has a typo. We play on. Send me a pep talk I can play before my next big thing.",
-        "Hold Music. Your promotion is important to us. Play a song each on our next walk. No skips, even the long intro.",
-        "Royal Blueprint. Commissioned a palace. Got a hat. Plan a day out together using only places one of us has never been.",
-        "Tower Defense. A staring contest between buildings. Build a blanket fort. Order takeout and eat inside.",
-        "Best Supporting. Was in the background for 38 moves. Help me rehearse one awkward call. You play the other person.",
-        "Parking Ticket. Parked across three squares and a sidewalk. Park a mile early and walk the rest together. Bring snacks.",
-        "King Size Solo. The national anthem has a kazoo break. Sing a duet with me. Whoever cracks first sings both parts.",
-        "Queen’s Carriage. Five stars. Driver survived the opening. Hop on a bus together for three stops. Explore wherever we land.",
-        "Castle Siesta. Drawbridge up. Do not disturb. Fifteen-minute call this week. No agenda. Pajamas encouraged.",
-        "Flying Bishop. The diagonal goes all the way to departures. Give me a video tour of your block. I’ll show you mine.",
-        "Hay Cuisine. Farm to table in a single leap. Cook the same recipe on video. Compare the damage.",
-        "Panic at the Board. The king has requested a stunt double. Play an online horror game with me. First scream picks round two.",
-        "Promote Me. Pulled a queen out of a very small hat. Swap résumés on a call and interview each other for fake jobs.",
-        "Palace Break. The getaway driver is a pawn. Video lunch tomorrow. Both of us eat away from our desks.",
-        "Cold Case. Detective found two fingerprints and a draw. Find an unsolved mystery online. Call me with your wildest theory.",
-        "Diagonal Disco. Two left feet. Both on dark squares. Build a shared dance playlist live. Take turns adding songs.",
-        "Sea Horse. Technically this is a different sport. Watch an ocean livestream with me. Name every fish that passes.",
-        "Royal Photobomb. The pawn asked for one nice picture. Join a video call disguised as me. I’ll come as you.",
-        "Tiny Tackle. Wanted a minnow. Hooked the monarchy. Play online mini golf with me. Loser records a concession speech.",
-        "Carry Job. The rest of the team is marked fragile. Help carry my groceries. Take first pick of the snacks.",
-        "Rook Sprint. The finish line is around a corner. Disaster. Set a five-minute timer on video. Race to clear our desks.",
-        "Reverse. Read the fine print backwards. Nice try. You do the dare you just sent me.",
-        "Rain Check. Delayed by one small moon. Move this plan by one week. Send me two new times.",
-        "Hide the King. He wore a napkin. The rook saw everything. Hide an object in your video background. I get ten questions.",
-        "Last Rank FC. A promotion decided on penalties. Take a ball to the park. Make goalposts out of our shoes.",
-        "Queen’s Quarters. The guest room is also the dungeon. Swap room tours on video. Pick one thing for each other to move.",
-        "Leaning Tower. The architect blames the time control. Build rival towers out of snacks. Eat the loser.",
-        "Expense Report. All 64 squares were a business trip. Split one ridiculous dessert. Rate it like we’re expensing it.",
-        "House Rules. The student writes the exam. I’ll do your dare, but I get to pick the props and the music.",
-        "King’s Gambit. Traded the royal budget for crayons. Flip a coin for every decision on our next hangout. Best of one.",
-        "First Move. After you, your majesty. Show me how it’s done first. Then I’ll take my turn.",
-        "Queen Live. Sold out the stadium. Captured the band. Host a private karaoke call. We each get one veto and one encore.",
-        "Takeout Clause. Delivery beats chivalry. Swap cooking duty for takeout. We each cover our own order.",
-        "Secret Veto. A very classified objection. I veto one detail of your plan. You get to replace it.",
-        "Plot Twist. Nobody read act two. Keep the date. Swap who plans the whole thing.",
-        "Banquet Blitz. The king has eaten both clocks. Cook a three-course meal together using only convenience store food.",
-        "People’s Pawn. Won by a landslide of eight tiny votes. Swap hometown tours. Show me a place you loved as a kid, then mine.",
-        "Royal Ball. Strict dress code. No square dancing. Learn one dance together tonight. Film the first and last attempts.",
-        "Fort Kickback. No bishops allowed without a password. Host a pajama premiere. Make tickets, popcorn and a terrible trailer.",
-        "The Grand Diagonal. The understudy stole the entire show. Draw a line across town. Spend Saturday hitting three stops on it.",
-        "Knight Out. The horse booked a table for two knights. Plan our next night out. Tell me only when and what shoes to wear.",
-        "Universe Champion. Earth conceded. Mars wants a rematch. Hold a tiny Olympics. We each invent two events and make a medal.",
-        "Promotion Party. Even the captured pieces got wristbands. Celebrate a win we never toasted. Pick a night and make a cake.",
-        "Royal Collection. The museum had to add a new wing. Recreate an old photo of us. Match the clothes, pose and bad hair.",
-        "Fork Service. The knight ordered two mains. We’re going out to eat. Order for each other, allergies respected.",
-        "Blunder Hotline. Your queen has blocked your number. Leave me a voicemail reporting your last mistake as breaking news.",
-        "Pawn Star. Dropped one single. Promoted to queen. I pick your stage name. Give me a ten-second award speech.",
-        "Castle Listing. Two beds. Zero escape squares. Sell me your couch like it’s a luxury penthouse. Show the views.",
-        "Passing Pawn. Ran past the sign that said STOP. On your way over, pick up my usual snack. I’ll cover it.",
-        "Queen’s Gambed. She sacrificed her alarm for nine more minutes. For one minute, answer my questions like royalty under oath.",
-        "Rook Ride. The meter runs in straight lines. Walk me home after our next hangout. I pick the scenic route.",
-        "Slant Forecast. A 90% chance of sideways rain. Send me the weather forecast from inside your fridge.",
-        "Air Horse. Landing gear moves in an L. Give a safety briefing before either of us sits down.",
-        "Witness Protection. The king is a very convincing lamp. I give you an alias. Stay undercover for our next three texts.",
-        "Knight School. Graduated with straight L’s. Teach me something in 30 seconds. I get to ring the school bell.",
-        "Bishop’s Receipt. I wrote off the entire diagonal. Read your last grocery receipt to me like a breakup letter.",
-        "Royal Roast. Heavy is the head that lost in six. Give my shoes a one-star review. I get a rebuttal.",
-        "Castle Siesta. Drawbridge up. Do not disturb. Fifteen-minute call this week. No agenda. Pajamas encouraged.",
-        "Flying Bishop. The diagonal goes all the way to departures. Give me a video tour of your block. I’ll show you mine."
-]
-    private let finishes = ["Satin", "Satin", "Satin", "Satin", "Silver", "Silver", "Silver", "Ghost", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Silver", "Ultimate", "Prism", "Starlight", "Sunburst", "Ghost", "Ultimate", "Prism", "Starlight", "Sunburst", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Silver", "Silver", "Silver", "Silver", "Silver"] + ["Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Silver", "Silver", "Silver", "Silver", "Silver", "Prism", "Prism", "Prism", "Prism", "Prism", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Satin", "Silver", "Silver", "Silver", "Silver", "Silver", "Prism", "Prism", "Prism", "Prism", "Prism"]
-    private func caption(_ id:Int) -> String {
-        id < 115 ? descriptions[id] : WeeklyPrizes.titles[id-115] + ". " + WeeklyPrizes.challenges[id-115]
-    }
+    private func caption(_ id:Int) -> String { WeeklyPrizes.caption(id) }
     private var slots: [Int] {
         (Array(0..<100) + Array(115..<165)).flatMap { i -> [Int] in
             if let index = WeeklyPrizes.alternateIDs.firstIndex(of:i), count(100+index) > 0 {
@@ -457,11 +505,11 @@ struct WinnerShelf: View {
             if expanded {
                 Text("15 cards can appear with alternate art · 20% chance on those cards").font(.caption)
                 if let id = selected {
-                    Text(finishes[id] + ((100..<115).contains(id) ? " · Alternate art" : "") + (prizeMovie(id) == nil ? " · Drag to tilt" : (reduce ? "" : " · Animated"))).font(.caption.bold())
-                    PrizeDisplay(id:id,finish:finishes[id]).frame(maxWidth:310)
+                    Text(WeeklyPrizes.finishes[id] + ((100..<115).contains(id) ? " · Alternate art" : "") + (prizeMovie(id) == nil ? " · Drag to tilt" : (reduce ? "" : " · Animated"))).font(.caption.bold())
+                    PrizeDisplay(id:id,finish:WeeklyPrizes.finishes[id]).frame(maxWidth:310)
                         .accessibilityLabel(caption(id)).id(id)
                         .transition(.scale(scale:0.65).combined(with:.opacity))
-                    let topic = id >= 115 ? (id < 140 ? "Long distance" : "Make plans") : topics[WeeklyPrizes.base(id)]
+                    let topic = WeeklyPrizes.topic(id)
                     let used = played[String(id), default: 0]
                     let remaining = count(id) - used
                     Text("\(topic) · \(remaining) left").font(.subheadline.bold())

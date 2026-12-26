@@ -149,3 +149,105 @@ do {
     precondition(ids.count == 150 && Set(ids) == Set(Array(0..<100) + Array(115..<165)))
     for pool in WeeklyPrizes.pools { precondition(Set(pool.map(WeeklyPrizes.tier)) == Set([0,1,2])) }
 }
+
+// Review never shows today's puzzles or a friend's moves before the player finishes that day.
+do {
+    var r = Round(day:20)
+    for p in sets[20] { r.reviewing = false; for s in p.steps { r.play(s.answers[0],puzzle:p) } }
+    let friend = Record(scores:[18:3,19:7,20:7],attempts:[19:sets[19].map { [$0.steps[0].answers[0]] },20:r.moves!])
+    var mine = Record(scores:[18:1,19:5],attempts:[19:sets[19].map { [$0.steps[0].answers[0]] }])
+    precondition(Review.days(mine:mine,today:20,bank:730) == [19,18])
+    precondition(Review.friend(friend,mine:mine,day:20,index:0).isEmpty)
+    precondition(Review.solution(sets[20][0],mine:mine,day:20).isEmpty)
+    precondition(Review.mine(mine,day:20,index:0).isEmpty)
+    precondition(!Review.friend(friend,mine:mine,day:19,index:1).isEmpty)
+    precondition(Review.friend(friend,mine:mine,day:18,index:0).isEmpty) // score only, no moves
+    precondition(Review.friend(friend,mine:Record(scores:[19:5]),day:17,index:0).isEmpty)
+    mine.scores[20] = 7
+    mine.attempts?[20] = r.moves
+    precondition(Review.days(mine:mine,today:20,bank:730) == [20,19,18])
+    precondition(Review.friend(friend,mine:mine,day:20,index:2) == r.moves![2])
+    precondition(Review.solution(sets[20][1],mine:mine,day:20) == sets[20][1].steps.map { $0.answers[0] })
+    // A day from one bank cycle ago shares today's puzzles and stays closed until today is done.
+    precondition(Review.days(mine:Record(scores:[0:7]),today:730,bank:730).isEmpty)
+    precondition(Review.days(mine:Record(scores:[0:7,730:3]),today:730,bank:730) == [730,0])
+    precondition(Review.days(mine:Record(scores:[25:7]),today:20,bank:730).isEmpty)
+}
+
+// Cards out of order, repeated or tampered never overwrite a known result.
+do {
+    let a = Record(scores:[3:7,4:1,5:2],attempts:nil)
+    var b = Record()
+    b.receive(a.url(today:5),today:5)
+    b.receive(Record(scores:[3:0]).url(today:3),today:5)
+    precondition(b.scores == [3:7,4:1,5:2])
+    b.receive(a.url(today:5),today:5)
+    precondition(b.scores == [3:7,4:1,5:2])
+    var future = Record()
+    future.receive(Record(scores:[9:7]).url(today:9),today:5)
+    precondition(future.scores.isEmpty)
+    var forged = Record()
+    forged.receive(URL(string:"https://gambit.invalid/v1/2/CQkJ")!,today:5)
+    precondition(forged.scores.isEmpty)
+    var host = Record()
+    host.receive(URL(string:"https://example.com/v1/0/CA==")!,today:5)
+    precondition(host.scores.isEmpty)
+    // Results that arrive after Friday rewrite that week's standings when the card is opened.
+    let before = Standing(Record(scores:[9:7]),Record(),today:12,puzzles:puzzles)
+    let after = Standing(Record(scores:[9:7]),Record(scores:[10:7,11:7]),today:12,puzzles:puzzles)
+    precondition(before.wonWeeks == ["1"] && after.wonWeeks.isEmpty && after.titles == [0,1])
+}
+
+// Friday cutoff: 11:59 PM Central Friday counts for the week; Saturday starts a new one.
+do {
+    let iso = ISO8601DateFormatter()
+    let friday = Schedule.day(iso.date(from:"2026-12-26T05:59:59Z")!)
+    let saturday = Schedule.day(iso.date(from:"2026-12-26T06:00:00Z")!)
+    precondition(Schedule.week(friday) == 1 && Schedule.week(saturday) == 2 && Schedule.closingDay(1) == friday)
+    let summer = Schedule.day(iso.date(from:"2027-07-03T04:59:59Z")!) // Friday in daylight time
+    precondition(Schedule.closingDay(Schedule.week(summer)) == summer)
+    let late = Standing(Record(scores:[friday:7]),Record(scores:[friday-1:3]),today:saturday,puzzles:puzzles)
+    precondition(late.points == [0,0] && late.history.last?.scores == [3,2] && late.wonWeeks == ["1"])
+}
+
+// Card data stays in step, packs only hold cards that fit their remote or in-person theme,
+// and every pack can roll every rarity.
+do {
+    let ids = Array(0..<115) + Array(115..<165)
+    precondition(WeeklyPrizes.descriptions.count == 115 && WeeklyPrizes.topics.count == 100)
+    precondition(WeeklyPrizes.finishes.count == 165)
+    precondition([WeeklyPrizes.titles.count,WeeklyPrizes.challenges.count,WeeklyPrizes.flavors.count] == [50,50,50])
+    for k in 0..<50 {
+        precondition(WeeklyPrizes.flavors[k].count <= 52 && WeeklyPrizes.challenges[k].count <= 100, WeeklyPrizes.titles[k])
+        precondition(!WeeklyPrizes.challenges[k].lowercased().contains("chess"), WeeklyPrizes.titles[k])
+    }
+    let names = WeeklyPrizes.titles + WeeklyPrizes.descriptions[0..<100].map { String($0.prefix { $0 != "." }) }
+    precondition(Set(names).count == names.count)
+    precondition(Set(WeeklyPrizes.challenges).count == 50)
+    for (pack,pool) in WeeklyPrizes.pools.enumerated() {
+        for id in pool { precondition(WeeklyPrizes.packFits(pack,id), "card \(id) in pack \(pack)") }
+    }
+    for id in ids { precondition(WeeklyPrizes.finishes[id] == (WeeklyPrizes.tier(id) == 0 ? "Satin" : WeeklyPrizes.finishes[id])) }
+    for id in 115..<165 {
+        let expected = ["Satin","Silver","Prism"][WeeklyPrizes.tier(id)]
+        precondition(WeeklyPrizes.finishes[id] == expected && WeeklyPrizes.caption(id).contains(WeeklyPrizes.flavors[id-115]))
+    }
+    let suite = UUID().uuidString
+    let store = UserDefaults(suiteName:suite)!
+    defer { store.removePersistentDomain(forName:suite) }
+    var tiers = [[Int]](repeating:[0,0,0],count:4)
+    for pack in 0..<4 {
+        let book = WeeklyPrizes(chat:"pack\(pack)",defaults:store)
+        book.grant((0..<600).map(String.init))
+        for week in 0..<600 {
+            let id = book.pull(String(week),pack:pack)!
+            precondition(WeeklyPrizes.pools[pack].contains(WeeklyPrizes.base(id)))
+            precondition(id < 100 || id >= 115 || WeeklyPrizes.alternateIDs.contains(WeeklyPrizes.base(id)))
+            tiers[pack][WeeklyPrizes.tier(WeeklyPrizes.base(id))] += 1
+        }
+        precondition(book.pull("0",pack:pack) == nil)
+    }
+    for t in tiers { precondition(t[0] > 290 && t[0] < 430 && t[1] > 120 && t[1] < 240 && t[2] > 25 && t[2] < 100, "\(t)") }
+    precondition(WeeklyPrizes(chat:"x",defaults:store).pull("1",pack:9) == nil)
+}
+print("Passed review gating, card sync, Friday cutoff and card pack checks")
