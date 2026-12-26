@@ -1,11 +1,11 @@
 name: ASC status (read only)
 on:
-  push:
-    branches: [asc-status]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   status:
+    if: github.ref == 'refs/heads/master' && github.repository == 'bhianerd/Gambit'
     environment: testflight
     runs-on: ubuntu-latest
     timeout-minutes: 10
