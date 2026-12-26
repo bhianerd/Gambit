@@ -40,7 +40,8 @@ for b in builds.get("data", []):
     d = inc.get(("buildBetaDetails", rel["buildBetaDetail"]["data"]["id"]), {})
     pv = inc.get(("preReleaseVersions", rel["preReleaseVersion"]["data"]["id"]), {})
     sub = api(f"betaAppReviewSubmissions?filter[build]={b['id']}")
-    rows.append({"version": pv.get("version"), "build": b["attributes"]["version"], "processing": b["attributes"]["processingState"],
+    loc_ = api(f"builds/{b['id']}/betaBuildLocalizations")
+    rows.append({"whatToTest": any(l["attributes"].get("whatsNew") for l in loc_.get("data", [])), "version": pv.get("version"), "build": b["attributes"]["version"], "processing": b["attributes"]["processingState"],
                  "expired": b["attributes"].get("expired"), "usesNonExemptEncryption": b["attributes"].get("usesNonExemptEncryption"),
                  "internalState": d.get("internalBuildState"), "externalState": d.get("externalBuildState"),
                  "betaReview": [s["attributes"].get("betaReviewState") for s in sub.get("data", [])] if "data" in sub else sub})
@@ -57,6 +58,6 @@ show("beta app info", [{"locale": l["attributes"].get("locale"), "description": 
       "feedbackEmail": bool(l["attributes"].get("feedbackEmail")), "privacyPolicyUrl": bool(l["attributes"].get("privacyPolicyUrl"))}
      for l in loc.get("data", [])] if "data" in loc else loc)
 lic = api(f"apps/{app}/betaLicenseAgreement")
-show("beta license agreement set", bool(lic.get("data", {}).get("attributes", {}).get("agreementText")) if "data" in lic else lic)
+show("beta license agreement set", bool(((lic.get("data") or {}).get("attributes") or {}).get("agreementText")) if "data" in lic else lic)
 ver = api(f"apps/{app}/appStoreVersions?limit=5")
 show("app store versions", [{"version": v["attributes"].get("versionString"), "state": v["attributes"].get("appStoreState") or v["attributes"].get("appVersionState")} for v in ver.get("data", [])] if "data" in ver else ver)
