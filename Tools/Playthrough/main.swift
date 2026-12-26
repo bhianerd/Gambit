@@ -137,6 +137,19 @@ final class Playthrough: UIResponder, UIApplicationDelegate {
         await shot("13-shelf-collection", height: 2600, ScrollView { WinnerShelf(chat: game.key, expanded: true, selected: pulled[0]) { _ in } .padding() }.background(pine))
         await shot("14-shelf-expansion-card", height: 1400, ScrollView { WinnerShelf(chat: "duel.expansion", expanded: true, selected: 155) { _ in }.padding() }.background(pine))
 
+        // A pack opened but not kept shows its four cards straight away.
+        let picker = WeeklyPrizes(chat: "duel.picker")
+        picker.grant(["7"])
+        let four = picker.offer("7", pack: 1) ?? []
+        check(four.count == 4 && Set(four.map(WeeklyPrizes.base)).count == 4, "a pack offers four different cards")
+        await shot("15-pack-pick", height: 1500, ScrollView { WinnerShelf(chat: "duel.picker") { _ in }.padding() }.background(pine))
+        let unopened = WeeklyPrizes(chat: "duel.unopened")
+        unopened.grant(["7"])
+        await shot("16-pack-choose", height: 1100, ScrollView { WinnerShelf(chat: "duel.unopened") { _ in }.padding() }.background(pine))
+        UserDefaults.standard.removeObject(forKey: WeeklyPrizes.reopenMarker)
+        WeeklyPrizes.reopenPacksOnce()
+        check(book.receipts.values.allSatisfy { $0 == -1 } && book.receipts.count == 4, "upgrade reopens every pack and keeps the weeks")
+
         sheet(Array(0..<40), "20-cards-original-1")
         sheet(Array(40..<100), "21-cards-original-2")
         sheet(Array(100..<115), "22-cards-alternate")

@@ -19,7 +19,7 @@ No server or account. Cards include up to 900 days of that sender's result masks
 
 ## Weekly victory packs
 
-Open Standings to claim a pack for each weekly title. Pick a remote pack (Knight Courier, Midnight Gambit) or an in-person pack (Royal Revelry, Courtyard Clash), then tap the seal to reveal one card. Remote packs only hold cards you can play apart, and in-person packs only hold cards for meeting up. Reduce Motion skips the animation. [Browse all 150 cards and 15 alternate arts](docs/Cards.md).
+Open Standings to claim a pack for each weekly title. Pick a remote pack (Knight Courier, Midnight Gambit) or an in-person pack (Royal Revelry, Courtyard Clash), then tap the seal to see four cards and keep one. A pack that's open but not yet kept shows the same four when you come back. Remote packs only hold cards you can play apart, and in-person packs only hold cards for meeting up. Reduce Motion skips the animation. [Browse all 150 cards and 15 alternate arts](docs/Cards.md).
 
 ## Development
 
