@@ -47,6 +47,15 @@ jobs:
           xcodebuild -project Gambit.xcodeproj -scheme Gambit -configuration Release \
             -destination 'generic/platform=iOS' -archivePath build/Gambit.xcarchive \
             DEVELOPMENT_TEAM="$APPLE_TEAM" CODE_SIGN_STYLE=Automatic CODE_SIGNING_ALLOWED=NO archive
+      - name: Normalize the Messages stub signing identifier
+        run: |
+          app="build/Gambit.xcarchive/Products/Applications/Gambit.app"
+          extension="$app/PlugIns/GambitMessages.appex"
+          for bundle in "$extension" "$app"; do
+            identifier=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$bundle/Info.plist")
+            codesign --force --sign - --identifier "$identifier" "$bundle"
+            codesign -dv "$bundle" 2>&1 | grep -F "Identifier=$identifier"
+          done
       - name: Upload to TestFlight
         run: |
           python3 - <<'PY'
