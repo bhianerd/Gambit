@@ -117,3 +117,62 @@
 <img src="../MessagesExtension/PrizeMotion/PrizeMotion112.gif" width="205" alt="Prize 112">
 <img src="../MessagesExtension/PrizeMotion/PrizeMotion113.gif" width="205" alt="Prize 113">
 <img src="../MessagesExtension/PrizeMotion/PrizeMotion114.gif" width="205" alt="Prize 114">
+
+## Set 02
+
+Set 02 cards are drawn in the app on frames cut from set 01 art (`Tools/card_frames.py`), with a
+scene window borrowed from a set 01 card. Run `scripts/playthrough.sh` on a Mac to render every card
+to a contact sheet. The challenges are shared with other games through `bhianerd/friend-game-card-templates`.
+
+| No. | Title | Rarity | Mode | Pack | Text |
+| --- | --- | --- | --- | --- | --- |
+| 101 | Mirror Match | Common | Remote | Knight Courier | The board flipped. So did my face. Send a selfie recreating the face of the last emoji you used. |
+| 102 | Coffee Gambit | Common | Remote | Midnight Gambit | Opened with a latte. Blundered the oat milk. Send a voice note doing your best impression of me ordering coffee. I rate it out of ten. |
+| 103 | Pocket Queen | Common | Remote | Knight Courier | Royalty, now in travel size. Send a tiny portrait of me made from five keyboard symbols. |
+| 104 | Dark Square | Common | Remote | Midnight Gambit | Something moved on h8. It wasn’t a piece. Write a two-sentence horror story about your sock drawer. I reply with the sequel. |
+| 105 | Bishop Signal | Common | Remote | Knight Courier | Four symbols. One long diagonal of meaning. Describe a movie in four emoji. I’ll send back my guess. |
+| 106 | Castle Post | Common | Remote | Midnight Gambit | Greetings from a square that isn’t on the board. Write a three-line postcard from a place you made up. |
+| 107 | Time Trouble | Common | Remote | Knight Courier | Sixty seconds left. No increment. We each have a minute to find something orange and send a photo. |
+| 108 | Check by Mail | Common | Remote | Midnight Gambit | The knight sent a close-up. It’s a hoof. Send a photo of one tiny detail. I’ll guess the whole object. |
+| 109 | Queen’s Echo | Common | Remote | Knight Courier | She heard a clink and resigned on the spot. Send the sound of an everyday object. Let me guess what made it. |
+| 110 | Chess Clock | Common | Remote | Midnight Gambit | Your move. My morning. Send a picture of our mornings at the same hour in our own time zones. |
+| 111 | Lost Bishop | Common | Remote | Knight Courier | Took the long diagonal. Ended up in orbit. Invent fake directions to the moon. Send them as a voice memo. |
+| 112 | Pawn Pitch | Common | Remote | Midnight Gambit | Seeking funding. Will promote. Pick a random object near you. Pitch it to me as a startup in one voice note. |
+| 113 | Blitz Booth | Common | Remote | Knight Courier | One sentence a move. No takebacks. On a call, tell a story one sentence at a time. End with a plot twist. |
+| 114 | Queen’s Cut | Common | Remote | Midnight Gambit | The director’s cut runs exactly ten seconds. Make a ten-second silent movie and let me dub the dialogue. |
+| 115 | Rook Riddle | Common | Remote | Knight Courier | What moves straight and never answers? Me. Text me a riddle. If I solve it, I send the next one. |
+| 116 | Checkmate FM | Rare | Remote | Midnight Gambit | All rooks, all the time. Host a two-minute radio show over a call. I’ll be the surprise guest. |
+| 117 | Counterplay | Rare | Remote | Knight Courier | Know your opponent. Then quiz them. Write three trivia questions about us and host a tiny quiz on a call. |
+| 118 | Knight Vision | Rare | Remote | Midnight Gambit | Seen within an L-shaped radius. Trade three photos of the strangest things in our neighborhoods. Vote on a winner. |
+| 119 | Pawn Express | Rare | Remote | Knight Courier | Half the pieces. Twice the drama. Send me half a drawing. I’ll finish it and send you the result. |
+| 120 | Palace Tales | Rare | Remote | Midnight Gambit | Once upon a time, the king castled into bed. Trade voice notes to make a bedtime story with a very silly ending. |
+| 121 | Royal Premiere | Legendary | Remote | Knight Courier | Red carpet. Two seats. Zero critics. Make one-minute movies with the same title. Host a video premiere with snacks and reviews. |
+| 122 | Grandmaster Class | Legendary | Remote | Midnight Gambit | Lesson one: the student sets up the board. Teach each other a skill on video in 20 minutes. End with a tiny graduation. |
+| 123 | Crown Council | Legendary | Remote | Knight Courier | The council voted. Snacks passed unanimously. Plan a video game night with a handmade invitation and a prize speech. |
+| 124 | Castle Library | Legendary | Remote | Midnight Gambit | Quiet in the tower. We’re on chapter two. Read the same short story this week. Hold a two-person book club call with snacks. |
+| 125 | The Long Game | Legendary | Remote | Knight Courier | Seven days. Seven moves. One album. Trade a photo a day for a week. Make a shared album with absurd captions. |
+| 126 | Bishop Brunch | Common | In person | Courtyard Clash | Flipped on the diagonal. Served on the square. Make pancakes together in the shape of our initials. |
+| 127 | Double Check | Common | In person | Royal Revelry | Two of a kind. Both of us saw it. Walk together until we find two matching things. Take a victory photo. |
+| 128 | King’s Bench | Common | In person | Courtyard Clash | Reserved for royalty and pigeons. Find a park bench and invent the story of how it got there. |
+| 129 | Pawn Census | Common | In person | Royal Revelry | Counted every dog. Lost count at the corgi. Count dogs on a short walk. Closest guess picks dessert. |
+| 130 | Spectator Seats | Common | In person | Courtyard Clash | Front-row seats. Everyone’s a grandmaster here. Sit somewhere busy and invent kind backstories for three strangers. |
+| 131 | Quiet Move | Common | In person | Royal Revelry | No talking. The board can hear you. Take a five-minute silent walk and compare what we noticed. |
+| 132 | Knight Market | Common | In person | Courtyard Clash | The produce aisle has been forked. Visit a market and find the funniest-shaped fruit together. |
+| 133 | Rook Route | Common | In person | Royal Revelry | Left, right or straight. Mostly straight. Take turns picking the next turn on a short neighborhood walk. |
+| 134 | Pawn Parade | Common | In person | Courtyard Clash | The shadow pawn promoted to rabbit. Make a shadow animal together and photograph the result. |
+| 135 | King’s Court | Common | In person | Royal Revelry | Chalk lines only. Permission granted. Draw a tiny chalk maze together on a permitted sidewalk. |
+| 136 | Fork Fight | Common | In person | Courtyard Clash | Two forks. One plate. A masterpiece. Meet up and make faces on our plates using fruit. |
+| 137 | Knight Games | Common | In person | Royal Revelry | New board. New rules. Same rivalry. Learn a board or card game neither of us has played. Play best of three. |
+| 138 | Rank and File | Common | In person | Courtyard Clash | Judged entirely by the cover. As intended. Visit a library and pick a book for each other by cover alone. |
+| 139 | Checkered Path | Common | In person | Royal Revelry | Strike a pose. Hold it for forty moves. Find a mural together and recreate one of the poses. |
+| 140 | Pawn Shots | Common | In person | Courtyard Clash | Four frames. Four very different pawns. Take four timer photos in a row, each with a different emotion. |
+| 141 | Pawn Picnic | Rare | In person | Royal Revelry | X marks the square. Bring napkins. Pack a picnic together and draw a treasure map to the spot. |
+| 142 | Castle Garden | Rare | In person | Courtyard Clash | Same leaf. Opposite colors. Go to a garden and sketch the same leaf from opposite sides. |
+| 143 | Crown Jewels | Rare | In person | Royal Revelry | Admission is free. The gift shop is a drawer. Build a tiny tabletop museum together and give each other a tour. |
+| 144 | Knight Lights | Rare | In person | Courtyard Clash | The board looks better lit. Take an evening stroll together and photograph three colorful lights. |
+| 145 | Pawn Sprout | Rare | In person | Royal Revelry | Started on rank two. Growing toward eight. Plant something small together. Name it and set a date to check on it. |
+| 146 | Castle Quest | Legendary | In person | Courtyard Clash | Tourists in our own kingdom. Spend a day as tourists in our own town. Map, snacks and one souvenir each. |
+| 147 | King’s Feast | Legendary | In person | Royal Revelry | Menu in calligraphy. Dessert in ink. Cook a themed dinner together and make a hand-lettered menu. |
+| 148 | Checkmate Club | Legendary | In person | Courtyard Clash | Our flag. Our rules. Our trophy. Host a game afternoon together and design a team flag. |
+| 149 | Castle Builders | Legendary | In person | Royal Revelry | One afternoon. One very tall project. Spend an afternoon building something together: a birdhouse, a puzzle or a cake tower. |
+| 150 | Royal Archive | Legendary | In person | Courtyard Clash | Every great game deserves a record. Spend an afternoon making a scrapbook page about our best adventure. |
