@@ -61,3 +61,10 @@ lic = api(f"apps/{app}/betaLicenseAgreement")
 show("beta license agreement set", bool(((lic.get("data") or {}).get("attributes") or {}).get("agreementText")) if "data" in lic else lic)
 ver = api(f"apps/{app}/appStoreVersions?limit=5")
 show("app store versions", [{"version": v["attributes"].get("versionString"), "state": v["attributes"].get("appStoreState") or v["attributes"].get("appVersionState")} for v in ver.get("data", [])] if "data" in ver else ver)
+for v in ver.get("data", []):
+    b = api(f"appStoreVersions/{v['id']}/build")
+    bd = (b.get("data") or {}) if "data" in b else {}
+    show(f"app store version {v['attributes'].get('versionString')}", {"created": v["attributes"].get("createdDate"), "releaseType": v["attributes"].get("releaseType"),
+         "build": (bd.get("attributes") or {}).get("version")})
+subs = api(f"reviewSubmissions?filter[app]={app}&limit=10")
+show("review submissions", [{"state": s["attributes"].get("state"), "submitted": s["attributes"].get("submittedDate"), "platform": s["attributes"].get("platform")} for s in subs.get("data", [])] if "data" in subs else subs)
