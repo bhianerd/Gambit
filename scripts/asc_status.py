@@ -1,0 +1,62 @@
+"""Read-only report of Gambit's TestFlight and App Store state. Changes nothing."""
+import json, os, time, urllib.request, urllib.error
+import jwt
+
+key = open(os.environ["ASC_KEY_PATH"]).read()
+def api(path):
+    now = int(time.time())
+    token = jwt.encode({"iss": os.environ["ASC_ISSUER_ID"], "iat": now, "exp": now+600, "aud": "appstoreconnect-v1"},
+                       key, algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"]})
+    req = urllib.request.Request("https://api.appstoreconnect.apple.com/v1/" + path, headers={"Authorization": "Bearer " + token})
+    try:
+        with urllib.request.urlopen(req, timeout=45) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        return {"error": e.code, "detail": e.read().decode()[:300]}
+
+app = "6849329323"
+def show(title, obj): print(f"== {title}\n{json.dumps(obj, indent=1)}", flush=True)
+
+a = api(f"apps/{app}")
+show("app", {k: a["data"]["attributes"].get(k) for k in ("name", "bundleId", "primaryLocale", "contentRightsDeclaration")} if "data" in a else a)
+
+groups = api(f"apps/{app}/betaGroups?limit=50")
+out = []
+for g in groups.get("data", []):
+    at = g["attributes"]
+    builds = api(f"betaGroups/{g['id']}/builds?limit=50")
+    testers = api(f"betaGroups/{g['id']}/betaTesters?limit=200")
+    out.append({"name": at.get("name"), "internal": at.get("isInternalGroup"), "allBuilds": at.get("hasAccessToAllBuilds"),
+                "publicLinkEnabled": at.get("publicLinkEnabled"), "publicLinkExists": bool(at.get("publicLink")),
+                "publicLinkLimitEnabled": at.get("publicLinkLimitEnabled"), "publicLinkLimit": at.get("publicLinkLimit"),
+                "builds": [b["attributes"]["version"] for b in builds.get("data", [])], "testers": len(testers.get("data", []))})
+show("beta groups", out or groups)
+
+builds = api(f"builds?filter[app]={app}&sort=-uploadedDate&limit=15&include=buildBetaDetail,preReleaseVersion")
+inc = {(i["type"], i["id"]): i["attributes"] for i in builds.get("included", [])}
+rows = []
+for b in builds.get("data", []):
+    rel = b["relationships"]
+    d = inc.get(("buildBetaDetails", rel["buildBetaDetail"]["data"]["id"]), {})
+    pv = inc.get(("preReleaseVersions", rel["preReleaseVersion"]["data"]["id"]), {})
+    sub = api(f"betaAppReviewSubmissions?filter[build]={b['id']}")
+    rows.append({"version": pv.get("version"), "build": b["attributes"]["version"], "processing": b["attributes"]["processingState"],
+                 "expired": b["attributes"].get("expired"), "usesNonExemptEncryption": b["attributes"].get("usesNonExemptEncryption"),
+                 "internalState": d.get("internalBuildState"), "externalState": d.get("externalBuildState"),
+                 "betaReview": [s["attributes"].get("betaReviewState") for s in sub.get("data", [])] if "data" in sub else sub})
+show("builds", rows)
+
+det = api(f"apps/{app}/betaAppReviewDetail")
+if "data" in det:
+    at = det["data"]["attributes"]
+    show("beta review contact", {k: bool(at.get(k)) for k in ("contactFirstName", "contactLastName", "contactPhone", "contactEmail", "notes")} | {"demoAccountRequired": at.get("demoAccountRequired")})
+else:
+    show("beta review contact", det)
+loc = api(f"apps/{app}/betaAppLocalizations")
+show("beta app info", [{"locale": l["attributes"].get("locale"), "description": bool(l["attributes"].get("description")),
+      "feedbackEmail": bool(l["attributes"].get("feedbackEmail")), "privacyPolicyUrl": bool(l["attributes"].get("privacyPolicyUrl"))}
+     for l in loc.get("data", [])] if "data" in loc else loc)
+lic = api(f"apps/{app}/betaLicenseAgreement")
+show("beta license agreement set", bool(lic.get("data", {}).get("attributes", {}).get("agreementText")) if "data" in lic else lic)
+ver = api(f"apps/{app}/appStoreVersions?limit=5")
+show("app store versions", [{"version": v["attributes"].get("versionString"), "state": v["attributes"].get("appStoreState") or v["attributes"].get("appVersionState")} for v in ver.get("data", [])] if "data" in ver else ver)
