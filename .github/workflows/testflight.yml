@@ -1,0 +1,70 @@
+name: TestFlight
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gambit-testflight
+  cancel-in-progress: false
+jobs:
+  upload:
+    if: github.ref == 'refs/heads/master' && github.repository == 'bhianerd/Gambit'
+    environment: testflight
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify source
+        run: bash scripts/test.sh
+      - name: Prepare Apple authentication
+        env:
+          ASC_AUTH: ${{ secrets.ASC_AUTH }}
+        run: |
+          umask 077
+          python3 - <<'PY'
+          import json, os, pathlib, re
+          config = json.loads(os.environ["ASC_AUTH"])
+          keyid = config["key_id"]
+          issuer = config["issuer_id"]
+          team = config["team_id"]
+          assert re.fullmatch(r"[A-Z0-9]{10}", keyid)
+          assert re.fullmatch(r"[A-Fa-f0-9-]{36}", issuer)
+          assert re.fullmatch(r"[A-Z0-9]{10}", team)
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "asc"
+          root.mkdir(mode=0o700, exist_ok=True)
+          key = root / f"AuthKey_{keyid}.p8"
+          key.write_text(config["private_key"].strip() + "\n")
+          key.chmod(0o600)
+          with open(os.environ["GITHUB_ENV"], "a") as env:
+              for name, value in {"ASC_KEY_ID":keyid,"ASC_ISSUER_ID":issuer,"APPLE_TEAM":team,"ASC_KEY_PATH":str(key)}.items():
+                  print(f"::add-mask::{value}")
+                  print(f"{name}={value}", file=env)
+          PY
+      - name: Archive with automatic signing
+        run: |
+          xcodebuild -project Gambit.xcodeproj -scheme Gambit -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath build/Gambit.xcarchive \
+            DEVELOPMENT_TEAM="$APPLE_TEAM" CODE_SIGN_STYLE=Automatic \
+            -allowProvisioningUpdates -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" archive
+      - name: Upload to TestFlight
+        run: |
+          python3 - <<'PY'
+          import os, plistlib
+          with open("build/ExportOptions.plist", "wb") as f:
+              plistlib.dump({"method":"app-store-connect","destination":"upload","teamID":os.environ["APPLE_TEAM"],"signingStyle":"automatic","uploadSymbols":False},f)
+          PY
+          xcodebuild -exportArchive -archivePath build/Gambit.xcarchive \
+            -exportOptionsPlist build/ExportOptions.plist -exportPath build/export \
+            -allowProvisioningUpdates -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+      - name: Verify processing and assign internal testers
+        run: |
+          python3 -m venv "$RUNNER_TEMP/verify"
+          "$RUNNER_TEMP/verify/bin/python" -m pip install 'PyJWT[crypto]>=2.8,<3' --quiet
+          "$RUNNER_TEMP/verify/bin/python" scripts/verify_testflight.py
+      - name: Remove Apple key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/asc"
