@@ -5,6 +5,28 @@ let pine = Color(red:0.15,green:0.12,blue:0.22)
 let lime = Color(red:0.40,green:0.85,blue:0.73)
 let coral = Color(red:0.97,green:0.46,blue:0.39)
 let muted = Color(red:0.68,green:0.71,blue:0.72)
+let cream = Color(red:1,green:0.96,blue:0.85)
+
+// Panels echo the collectible cards: a mint trim around the panel and a dark title bar.
+struct CardPanel: ViewModifier {
+    var title: String?
+    func body(content: Content) -> some View {
+        VStack(spacing:14) {
+            if let title {
+                Text(title).font(.system(.headline,design:.rounded).bold()).foregroundStyle(cream)
+                    .frame(maxWidth:.infinity).frame(height:36)
+                    .background(Color.black.opacity(0.28),in:RoundedRectangle(cornerRadius:10))
+            }
+            content
+        }
+        .padding(title == nil ? 0 : 12)
+        .background(.white.opacity(0.06),in:RoundedRectangle(cornerRadius:20))
+        .overlay(RoundedRectangle(cornerRadius:20).strokeBorder(lime.opacity(0.35),lineWidth:1.5))
+    }
+}
+extension View {
+    func cardPanel(_ title: String? = nil) -> some View { modifier(CardPanel(title:title)) }
+}
 
 struct Action: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
@@ -61,8 +83,7 @@ struct Home: View {
             VStack { Image(systemName:"trophy.fill").foregroundStyle(.yellow).font(.title); Text("Ends Fri").font(.caption2.bold()).foregroundStyle(muted)
                 .padding(10).background(pine,in:Capsule()) }
             score("Friend",s.points[1] - (game.done ? 0 : (theirs?.nonzeroBitCount ?? 0)),game.done ? theirs : nil)
-        }.padding(.vertical,game.expanded ? 22 : 12)
-            .background(.white.opacity(0.06),in:RoundedRectangle(cornerRadius:20))
+        }.padding(.vertical,game.expanded ? 22 : 12).cardPanel()
         if !game.note.isEmpty { Text(game.note).font(.callout).foregroundStyle(lime) }
         if game.done {
             Button(action:game.share) { Label("Share result",systemImage:"paperplane.fill") }.buttonStyle(Action())
@@ -92,7 +113,7 @@ struct Home: View {
                 composePrize(id, in:game.host?.activeConversation)
             }.id([game.key] + s.wonWeeks)
             VStack(spacing:16) {
-                HStack { Text("Leaderboard").font(.headline); Spacer(); Text("You   /   Friend").font(.caption).foregroundStyle(muted) }
+                HStack { Spacer(); Text("You   /   Friend").font(.caption).foregroundStyle(muted) }
                 row("Weekly titles",s.titles)
                 row("Head-to-head wins",s.daily)
                 row("Duel Elo",s.elo)
@@ -101,7 +122,7 @@ struct Home: View {
                     let date = Schedule.calendar.date(byAdding:.day,value:Schedule.closingDay(entry.week),to:Schedule.origin)!
                     row(date.formatted(.dateTime.month().day().year()),entry.scores)
                 }
-            }.padding(18).background(.white.opacity(0.06),in:RoundedRectangle(cornerRadius:18))
+            }.padding(.horizontal,6).padding(.bottom,6).cardPanel("Leaderboard")
             DisclosureGroup("How scoring works") {
                 Text("Send and open each other’s results. Finish all three to bank one point per solve, even solo. Most points wins the weekly title. Play through Friday, 11:59 PM Central. Points reset Saturday. Only shared days affect duel Elo and head-to-head wins. More solves wins the day. Ties award no win or title.")
                     .font(.subheadline).foregroundStyle(muted).padding(.top,8)
@@ -192,7 +213,7 @@ struct DayReview: View {
                     }.frame(maxWidth:.infinity)
                     Button { move(-1) } label: { Image(systemName:"chevron.right.circle.fill").font(.title2) }
                         .disabled(days.first == day).accessibilityLabel("Later day")
-                }.padding(12).background(.white.opacity(0.06),in:RoundedRectangle(cornerRadius:16))
+                }.padding(12).cardPanel()
                 Picker("Puzzle",selection:$index) {
                     ForEach(0..<3,id:\.self) { i in
                         Text("Puzzle \(i+1)").tag(i)
