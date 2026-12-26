@@ -203,7 +203,7 @@ struct DayReview: View {
                 }
                 HStack(spacing:12) {
                     Button { move(1) } label: { Image(systemName:"chevron.left.circle.fill").font(.title2) }
-                        .disabled(days.last == day).accessibilityLabel("Earlier day")
+                        .disabled(days.last == day).opacity(days.last == day ? 0.3 : 1).accessibilityLabel("Earlier day")
                     VStack(spacing:4) {
                         Text(title).font(.headline)
                         HStack(spacing:14) {
@@ -212,7 +212,7 @@ struct DayReview: View {
                         }
                     }.frame(maxWidth:.infinity)
                     Button { move(-1) } label: { Image(systemName:"chevron.right.circle.fill").font(.title2) }
-                        .disabled(days.first == day).accessibilityLabel("Later day")
+                        .disabled(days.first == day).opacity(days.first == day ? 0.3 : 1).accessibilityLabel("Later day")
                 }.padding(12).cardPanel()
                 Picker("Puzzle",selection:$index) {
                     ForEach(0..<3,id:\.self) { i in
