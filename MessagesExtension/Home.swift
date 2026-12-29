@@ -120,7 +120,7 @@ struct Home: View {
                 if !s.history.isEmpty { Text("Week ending · points").font(.caption).foregroundStyle(muted) }
                 ForEach(s.history.reversed(),id:\.week) { entry in
                     let date = Schedule.calendar.date(byAdding:.day,value:Schedule.closingDay(entry.week),to:Schedule.origin)!
-                    row(date.formatted(.dateTime.month().day().year()),entry.scores)
+                    row(date.formatted(Date.FormatStyle(timeZone:Schedule.calendar.timeZone).month().day().year()),entry.scores)
                 }
             }.padding(.horizontal,6).padding(.bottom,6).cardPanel("Leaderboard")
             DisclosureGroup("How scoring works") {
@@ -186,7 +186,7 @@ struct DayReview: View {
     private var title: String {
         if day == game.today { return "Today’s puzzles" }
         let date = Schedule.calendar.date(byAdding:.day,value:day,to:Schedule.origin)!
-        return date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day())
+        return date.formatted(Date.FormatStyle(timeZone:Schedule.calendar.timeZone).weekday(.abbreviated).month(.abbreviated).day())
     }
     private func move(_ offset: Int) {
         guard let i = days.firstIndex(of:day), days.indices.contains(i+offset) else { return }

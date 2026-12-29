@@ -45,6 +45,8 @@ xcrun simctl boot "$UDID" 2>/dev/null || true
 xcrun simctl bootstatus "$UDID" -b >/dev/null
 xcrun simctl status_bar "$UDID" override --time 9:41 2>/dev/null || true
 xcrun simctl install "$UDID" "$APP"
+# A result left by an earlier local run must not count for this one.
+rm -f "$(xcrun simctl get_app_container "$UDID" "$BUNDLE" data)/Documents/playthrough/result.txt"
 set +e
 xcrun simctl launch --console-pty --terminate-running-process "$UDID" "$BUNDLE"
 set -e
