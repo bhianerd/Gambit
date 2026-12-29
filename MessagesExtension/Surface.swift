@@ -64,7 +64,7 @@ struct Surface: View {
                         let pale = (i%8+i/8)%2 == 1
                         ctx.fill(Path(rect.insetBy(dx:-0.35,dy:-0.35)),with:.color(pale ? light : dark))
                         let text = Position.name(i)
-                        if last.hasPrefix(text) || last.hasSuffix(text) {
+                        if last.hasPrefix(text) || last.dropFirst(2).prefix(2) == text {
                             ctx.fill(Path(rect),with:.color(Color.yellow.opacity(0.39)))
                         }
                         if focus == i { ctx.fill(Path(rect),with:.color(lime.opacity(0.73))) }
@@ -93,7 +93,7 @@ struct Surface: View {
                         .scaleEffect(lifted && !reduced ? 1.32 : 1)
                         .shadow(color:.black.opacity(lifted ? 0.3 : 0.14),radius:lifted ? 5 : 0.6,y:lifted ? 6 : 1)
                         .position(lifted ? CGPoint(x:finger!.location.x,y:finger!.location.y-s*0.52) : point)
-                        .zIndex(lifted ? 3 : last.hasSuffix(Position.name(man.square)) ? 1 : 0)
+                        .zIndex(lifted ? 3 : last.dropFirst(2).prefix(2) == Position.name(man.square) ? 1 : 0)
                         .transition(.opacity)
                 }
                 if let badge, last.count >= 4 {

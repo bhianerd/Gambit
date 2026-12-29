@@ -12,8 +12,10 @@ def api(path):
         with urllib.request.urlopen(req, timeout=45) as r:
             return json.loads(r.read())
     except urllib.error.HTTPError as e:
+        failures.append(f"{path}: HTTP {e.code}")
         return {"error": e.code, "detail": e.read().decode()[:300]}
 
+failures = []
 app = "6849329323"
 def show(title, obj): print(f"== {title}\n{json.dumps(obj, indent=1)}", flush=True)
 
@@ -29,7 +31,8 @@ for g in groups.get("data", []):
     out.append({"name": at.get("name"), "internal": at.get("isInternalGroup"), "allBuilds": at.get("hasAccessToAllBuilds"),
                 "publicLinkEnabled": at.get("publicLinkEnabled"), "publicLinkExists": bool(at.get("publicLink")),
                 "publicLinkLimitEnabled": at.get("publicLinkLimitEnabled"), "publicLinkLimit": at.get("publicLinkLimit"),
-                "builds": [b["attributes"]["version"] for b in builds.get("data", [])], "testers": len(testers.get("data", []))})
+                "builds": [b["attributes"]["version"] for b in builds["data"]] if "data" in builds else builds,
+                "testers": testers.get("meta", {}).get("paging", {}).get("total", len(testers["data"])) if "data" in testers else testers})
 show("beta groups", out or groups)
 
 builds = api(f"builds?filter[app]={app}&sort=-uploadedDate&limit=15&include=buildBetaDetail,preReleaseVersion")
@@ -45,7 +48,7 @@ for b in builds.get("data", []):
                  "expired": b["attributes"].get("expired"), "usesNonExemptEncryption": b["attributes"].get("usesNonExemptEncryption"),
                  "internalState": d.get("internalBuildState"), "externalState": d.get("externalBuildState"),
                  "betaReview": [s["attributes"].get("betaReviewState") for s in sub.get("data", [])] if "data" in sub else sub})
-show("builds", rows)
+show("builds", rows if "data" in builds else builds)
 
 det = api(f"apps/{app}/betaAppReviewDetail")
 if "data" in det:
@@ -68,3 +71,7 @@ for v in ver.get("data", []):
          "build": (bd.get("attributes") or {}).get("version")})
 subs = api(f"reviewSubmissions?filter[app]={app}&limit=10")
 show("review submissions", [{"state": s["attributes"].get("state"), "submitted": s["attributes"].get("submittedDate"), "platform": s["attributes"].get("platform")} for s in subs.get("data", [])] if "data" in subs else subs)
+
+if failures:
+    print("== incomplete: these requests failed\n" + "\n".join(failures), flush=True)
+    raise SystemExit(1)
