@@ -1,0 +1,38 @@
+name: Playthrough
+on:
+  workflow_dispatch:
+    inputs:
+      print_screens:
+        description: Also print downscaled screens into the log for reviewers without artifact access
+        type: boolean
+        default: false
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: playthrough-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  simulator:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/test.sh
+      - run: bash scripts/playthrough.sh
+      - if: always() && inputs.print_screens
+        run: |
+          mkdir -p build/screens
+          for f in build/playthrough/*.png; do
+            sips -s format jpeg -s formatOptions 55 -Z 1100 "$f" --out "build/screens/$(basename "${f%.png}").jpg" >/dev/null
+          done
+          for f in build/screens/*.jpg; do
+            echo "==SCREEN $(basename "$f")"; base64 -i "$f" | tr -d '\n'; echo; echo "==END"
+          done
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playthrough
+          path: build/playthrough
