@@ -1,0 +1,145 @@
+# Uploads Abs's Daybook watch app (bhianerd/daybook) to TestFlight using this repo's saved
+# App Store Connect key (the ASC_AUTH secret in the "testflight" environment), so it can ship
+# without a Mac. Daybook's own repo has no copy of the key.
+#
+# Each run: registers Daybook's bundle IDs if missing, checks the App Store Connect app record,
+# then (when the record exists) builds Daybook from source, uploads it, and gives the build to
+# an internal testing group. Internal testing only: no public link, no beta review.
+name: Daybook TestFlight
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Daybook branch or tag to build
+        default: phase1-watch-recorder
+  push:
+    branches: [master]
+    paths: [.github/workflows/daybook-testflight.yml]
+permissions:
+  contents: read
+concurrency:
+  group: daybook-testflight
+  cancel-in-progress: false
+env:
+  DAYBOOK_REF: ${{ inputs.ref || 'phase1-watch-recorder' }}
+  BUNDLE_ID: com.abhikamboji.daybook
+  WATCH_BUNDLE_ID: com.abhikamboji.daybook.watchkitapp
+jobs:
+  upload:
+    if: github.ref == 'refs/heads/master' && github.repository == 'bhianerd/Gambit'
+    environment: testflight
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - name: Prepare Apple authentication
+        env:
+          ASC_AUTH: ${{ secrets.ASC_AUTH }}
+        run: |
+          umask 077
+          python3 - <<'PY'
+          import json, os, pathlib, re
+          config = json.loads(os.environ["ASC_AUTH"])
+          keyid, issuer, team = config["key_id"], config["issuer_id"], config["team_id"]
+          assert re.fullmatch(r"[A-Z0-9]{10}", keyid)
+          assert re.fullmatch(r"[A-Fa-f0-9-]{36}", issuer)
+          assert re.fullmatch(r"[A-Z0-9]{10}", team)
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "asc"
+          root.mkdir(mode=0o700, exist_ok=True)
+          key = root / f"AuthKey_{keyid}.p8"
+          key.write_text(config["private_key"].strip() + "\n")
+          key.chmod(0o600)
+          with open(os.environ["GITHUB_ENV"], "a") as env:
+              for name, value in {"ASC_KEY_ID": keyid, "ASC_ISSUER": issuer, "APPLE_TEAM": team, "ASC_KEY_PATH": str(key)}.items():
+                  print(f"::add-mask::{value}")
+                  print(f"{name}={value}", file=env)
+          PY
+      - name: Register bundle IDs and check the app record
+        id: asc
+        run: |
+          python3 -m venv "$RUNNER_TEMP/asc-venv"
+          "$RUNNER_TEMP/asc-venv/bin/python" -m pip install --quiet 'PyJWT[crypto]>=2.8,<3'
+          "$RUNNER_TEMP/asc-venv/bin/python" - <<'PY'
+          import json, os, time, urllib.error, urllib.parse, urllib.request
+          import jwt
+          key = open(os.environ["ASC_KEY_PATH"]).read()
+          def api(path, method="GET", data=None):
+              now = int(time.time())
+              token = jwt.encode({"iss": os.environ["ASC_ISSUER"], "iat": now, "exp": now + 600, "aud": "appstoreconnect-v1"},
+                                 key, algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"]})
+              req = urllib.request.Request("https://api.appstoreconnect.apple.com/v1/" + path,
+                  data=json.dumps({"data": data}).encode() if data is not None else None,
+                  headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"}, method=method)
+              with urllib.request.urlopen(req, timeout=45) as r:
+                  body = r.read()
+                  return json.loads(body)["data"] if body else None
+          for ident, name in [(os.environ["BUNDLE_ID"], "Daybook"), (os.environ["WATCH_BUNDLE_ID"], "Daybook Watch")]:
+              found = api("bundleIds?filter[identifier]=" + urllib.parse.quote(ident))
+              if any(b["attributes"]["identifier"] == ident for b in found):
+                  print(f"Bundle ID {ident} is registered.")
+              else:
+                  api("bundleIds", "POST", {"type": "bundleIds", "attributes": {"identifier": ident, "name": name, "platform": "IOS"}})
+                  print(f"Registered bundle ID {ident}.")
+          apps = api("apps?filter[bundleId]=" + urllib.parse.quote(os.environ["BUNDLE_ID"]))
+          ready = bool(apps)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"app_ready={'true' if ready else 'false'}", file=out)
+          if ready:
+              print("App Store Connect record: " + apps[0]["attributes"]["name"])
+          else:
+              print("::warning::No App Store Connect app for " + os.environ["BUNDLE_ID"] + " yet. Create it (New App, iOS, bundle ID "
+                    + os.environ["BUNDLE_ID"] + "), then run this workflow again.")
+          PY
+      - name: Check out Daybook
+        if: steps.asc.outputs.app_ready == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: bhianerd/daybook
+          ref: ${{ env.DAYBOOK_REF }}
+          path: daybook
+          persist-credentials: false
+      - name: Make the Xcode project
+        if: steps.asc.outputs.app_ready == 'true'
+        working-directory: daybook
+        run: scripts/gen.sh
+      - name: Archive without development signing
+        if: steps.asc.outputs.app_ready == 'true'
+        working-directory: daybook
+        run: |
+          xcodebuild -project Daybook.xcodeproj -scheme Daybook -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath build/Daybook.xcarchive \
+            DEVELOPMENT_TEAM="$APPLE_TEAM" CODE_SIGN_STYLE=Automatic CODE_SIGNING_ALLOWED=NO archive
+          app="build/Daybook.xcarchive/Products/Applications/Daybook.app"
+          test -d "$app/Watch/DaybookWatch.app" || { echo "::error::The watch app isn't inside the iPhone app"; exit 1; }
+          for bundle in "$app/Watch/DaybookWatch.app" "$app"; do
+            identifier=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$bundle/Info.plist")
+            codesign --force --sign - --identifier "$identifier" "$bundle"
+          done
+      - name: Upload to TestFlight
+        if: steps.asc.outputs.app_ready == 'true'
+        working-directory: daybook
+        run: |
+          python3 - <<'PY'
+          import os, plistlib
+          with open("build/ExportOptions.plist", "wb") as f:
+              plistlib.dump({"method": "app-store-connect", "destination": "upload", "teamID": os.environ["APPLE_TEAM"],
+                             "signingStyle": "automatic", "uploadSymbols": False}, f)
+          PY
+          xcodebuild -exportArchive -archivePath build/Daybook.xcarchive \
+            -exportOptionsPlist build/ExportOptions.plist -exportPath build/export \
+            -allowProvisioningUpdates -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER"
+      - name: Wait for Apple and give the build to internal testers
+        if: steps.asc.outputs.app_ready == 'true'
+        working-directory: daybook
+        env:
+          ASC_BUNDLE_ID: ${{ env.BUNDLE_ID }}
+          ASC_INTERNAL_ONLY: "1"
+        run: |
+          plist=build/Daybook.xcarchive/Info.plist
+          version=$(/usr/libexec/PlistBuddy -c 'Print ApplicationProperties:CFBundleShortVersionString' "$plist")
+          build=$(/usr/libexec/PlistBuddy -c 'Print ApplicationProperties:CFBundleVersion' "$plist")
+          printf '%s\n' "Battery test build. Open Daybook on your watch, tap Battery test, pick step B and tap Start; move to the next step about every 35 minutes." > "$RUNNER_TEMP/notes.txt"
+          python3 scripts/testflight.py distribute "$version" "$build" "$RUNNER_TEMP/notes.txt"
+      - name: Remove Apple key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/asc"
