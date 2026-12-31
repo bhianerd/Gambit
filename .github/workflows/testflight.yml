@@ -1,16 +1,14 @@
 name: TestFlight
 on:
   workflow_dispatch:
-  push:
-    branches: [master]
 permissions:
   contents: read
 concurrency:
   group: gambit-testflight
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   upload:
-    if: (github.event_name == 'workflow_dispatch' || github.event.before == '16ec6af4aeb8fc09b39c6885b0e2aa121275f820') && github.ref == 'refs/heads/master' && github.repository == 'bhianerd/Gambit'
+    if: github.ref == 'refs/heads/master' && github.repository == 'bhianerd/Gambit'
     environment: testflight
     runs-on: macos-26
     timeout-minutes: 45
