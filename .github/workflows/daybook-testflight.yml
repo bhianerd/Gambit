@@ -5,13 +5,14 @@
 # Each run: registers Daybook's bundle IDs if missing, checks the App Store Connect app record,
 # then (when the record exists) builds Daybook from source, uploads it, and gives the build to
 # an internal testing group. Internal testing only: no public link, no beta review.
+# What to Test comes from the newest CHANGELOG.md section in the Daybook repo.
 name: Daybook TestFlight
 on:
   workflow_dispatch:
     inputs:
       ref:
         description: Daybook branch or tag to build
-        default: phase1-watch-recorder
+        default: watch-widget-ui
   push:
     branches: [master]
     paths: [.github/workflows/daybook-testflight.yml]
@@ -21,9 +22,10 @@ concurrency:
   group: daybook-testflight
   cancel-in-progress: false
 env:
-  DAYBOOK_REF: ${{ inputs.ref || 'phase1-watch-recorder' }}
+  DAYBOOK_REF: ${{ inputs.ref || 'watch-widget-ui' }}
   BUNDLE_ID: com.abhikamboji.daybook
   WATCH_BUNDLE_ID: com.abhikamboji.daybook.watchkitapp
+  WIDGET_BUNDLE_ID: com.abhikamboji.daybook.watchkitapp.widget
 jobs:
   upload:
     if: github.ref == 'refs/heads/master' && github.repository == 'bhianerd/Gambit'
@@ -72,7 +74,8 @@ jobs:
               with urllib.request.urlopen(req, timeout=45) as r:
                   body = r.read()
                   return json.loads(body)["data"] if body else None
-          for ident, name in [(os.environ["BUNDLE_ID"], "Daybook"), (os.environ["WATCH_BUNDLE_ID"], "Daybook Watch")]:
+          for ident, name in [(os.environ["BUNDLE_ID"], "Daybook"), (os.environ["WATCH_BUNDLE_ID"], "Daybook Watch"),
+                              (os.environ["WIDGET_BUNDLE_ID"], "Daybook Widget")]:
               found = api("bundleIds?filter[identifier]=" + urllib.parse.quote(ident))
               if any(b["attributes"]["identifier"] == ident for b in found):
                   print(f"Bundle ID {ident} is registered.")
@@ -110,9 +113,24 @@ jobs:
             DEVELOPMENT_TEAM="$APPLE_TEAM" CODE_SIGN_STYLE=Automatic CODE_SIGNING_ALLOWED=NO archive
           app="build/Daybook.xcarchive/Products/Applications/Daybook.app"
           test -d "$app/Watch/DaybookWatch.app" || { echo "::error::The watch app isn't inside the iPhone app"; exit 1; }
-          for bundle in "$app/Watch/DaybookWatch.app" "$app"; do
+          # Sign innermost first. Each bundle keeps its entitlements (e.g. the keychain group the
+          # app and widget share) so the App Store export carries them into the real signature.
+          entitlements_for() {
+            case "$1" in
+              "$WIDGET_BUNDLE_ID") echo Widget/DaybookWidget.entitlements ;;
+              "$WATCH_BUNDLE_ID") echo Watch/DaybookWatch.entitlements ;;
+            esac
+          }
+          bundles=$(find "$app" -depth \( -name '*.appex' -o -name '*.app' \) -type d)
+          for bundle in $bundles; do
             identifier=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$bundle/Info.plist")
-            codesign --force --sign - --identifier "$identifier" "$bundle"
+            ent=$(entitlements_for "$identifier")
+            if [ -n "$ent" ] && [ -f "$ent" ]; then
+              codesign --force --sign - --identifier "$identifier" --entitlements "$ent" "$bundle"
+            else
+              codesign --force --sign - --identifier "$identifier" "$bundle"
+            fi
+            echo "Signed $identifier"
           done
       - name: Upload to TestFlight
         if: steps.asc.outputs.app_ready == 'true'
@@ -138,7 +156,17 @@ jobs:
           plist=build/Daybook.xcarchive/Info.plist
           version=$(/usr/libexec/PlistBuddy -c 'Print ApplicationProperties:CFBundleShortVersionString' "$plist")
           build=$(/usr/libexec/PlistBuddy -c 'Print ApplicationProperties:CFBundleVersion' "$plist")
-          printf '%s\n' "Battery test build. Open Daybook on your watch, tap Battery test, pick step B and tap Start; move to the next step about every 35 minutes." > "$RUNNER_TEMP/notes.txt"
+          # What to Test comes from the newest CHANGELOG.md section's "What to Test:" text.
+          python3 - "$RUNNER_TEMP/notes.txt" <<'PY'
+          import re, sys
+          text = open("CHANGELOG.md").read()
+          sections = re.split(r"^## ", text, flags=re.M)[1:]
+          top = sections[0] if sections else ""
+          m = re.search(r"What to Test:\s*(.+?)(?:\n\n|\Z)", top, re.S)
+          notes = " ".join(m.group(1).split()) if m else "New Daybook build."
+          open(sys.argv[1], "w").write(notes + "\n")
+          print(notes)
+          PY
           python3 scripts/testflight.py distribute "$version" "$build" "$RUNNER_TEMP/notes.txt"
       - name: Remove Apple key
         if: always()
