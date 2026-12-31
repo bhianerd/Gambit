@@ -294,3 +294,31 @@ do {
     precondition(a.receipts["0"] == again)
 }
 print("Passed review gating, card sync, Friday cutoff, pick-one-of-four and pack reset checks")
+
+do {
+    let start = Date(timeIntervalSince1970:1000)
+    var r = Round(day:0)
+    r.startClock(now:start)
+    r = try JSONDecoder().decode(Round.self,from:JSONEncoder().encode(r))
+    r.startClock(now:start.addingTimeInterval(1))
+    let puzzle = puzzles(0)[0]
+    for step in puzzle.steps {
+        r.play(step.answers[0],puzzle:puzzle,now:start.addingTimeInterval(2.125))
+    }
+    r.startClock()
+    precondition(r.started == nil && r.times == [2125,0,0])
+    let first = Record(scores:[1:7],times:[1:[1000,3000,4000]])
+    let second = Record(scores:[1:7],times:[1:[1001,2000,4000]])
+    var synced = Record()
+    synced.receive(second.url(today:3),today:3,puzzles:puzzles)
+    synced.receive(first.url(today:1),today:3,puzzles:puzzles)
+    precondition(synced.times == second.times)
+    let timed = Standing(first,synced,today:3,puzzles:puzzles)
+    let legacy = Standing(first,Record(scores:[1:7]),today:3,puzzles:puzzles)
+    precondition(timed.points == [2,2] && legacy.points == [3,3])
+    precondition(timed.elo == legacy.elo && timed.daily == legacy.daily)
+    let partial = Record(scores:[1:3],times:[1:[1001,0,500]])
+    precondition(Standing(first,partial,today:3,puzzles:puzzles).points == [3,1])
+    precondition(Standing(partial,first,today:7,puzzles:puzzles).history.first?.scores == [1,3])
+}
+print("Passed weekly timer, resume, sync, legacy and Elo isolation checks")

@@ -70,6 +70,10 @@ struct Match: Codable {
     }
     private func bankRound() {
         match.mine.scores[today] = round.mask
+        if let times = round.times {
+            if match.mine.times == nil { match.mine.times = [:] }
+            match.mine.times?[today] = times
+        }
         if match.mine.attempts == nil { match.mine.attempts = [:] }
         match.mine.attempts?[today] = round.moves
     }

@@ -35,11 +35,19 @@ enum Schedule {
 struct Record: Codable {
     var scores: [Int:Int] = [:]
     var attempts: [Int:[[String]]]? = nil
+    // Milliseconds by puzzle. Zero marks an untimed legacy attempt.
+    var times: [Int:[Int]]? = nil
     func url(today: Int) -> URL {
         let bytes = Data((max(0,today-899)...today).map { UInt8((scores[$0] ?? -1)+1) })
         let payload = bytes.base64EncodedString().replacingOccurrences(of: "/", with: "_")
         let replay = attempts?[today]?.map { $0.joined(separator:",") }.joined(separator:"|").replacingOccurrences(of:"|",with:"~") ?? ""
-        let suffix = replay.isEmpty ? "" : "?moves=" + replay
+        // Include two weeks so a later bubble can recover missed results.
+        let clock = (max(0,today-13)...today).compactMap { day -> String? in
+            guard let row = times?[day], scores[day] != nil else { return nil }
+            return ([today-day] + row).map { String($0) }.joined(separator:",")
+        }.joined(separator:"~")
+        var suffix = replay.isEmpty ? "" : "?moves=" + replay
+        if !clock.isEmpty { suffix += (suffix.isEmpty ? "?" : "&") + "ms=" + clock }
         return URL(string:"https://gambit.invalid/v1/\(today)/\(payload)\(suffix)")!
     }
     mutating func receive(_ url: URL, today: Int, puzzles: (Int)->[Tactic] = Schedule.puzzles) {
@@ -51,8 +59,22 @@ struct Record: Codable {
         for (offset,value) in data.reversed().enumerated() where value > 0 && scores[end-offset] == nil {
             scores[end-offset] = Int(value)-1
         }
+        let items = URLComponents(url:url,resolvingAgainstBaseURL:false)?.queryItems
+        if let clock = items?.first(where:{$0.name == "ms"})?.value, clock.utf8.count <= 512 {
+            for entry in clock.split(separator:"~") {
+                let fields = entry.components(separatedBy:",")
+                guard fields.count == 4, let offset = Int(fields[0]),
+                      (0..<min(14,data.count)).contains(offset),
+                      let mask = scores[end-offset], data[data.count-1-offset] == UInt8(mask+1),
+                      times?[end-offset] == nil else { continue }
+                let row = fields.dropFirst().compactMap { Int($0) }
+                guard row.count == 3, row.allSatisfy({ (0...90_000_000).contains($0) }) else { continue }
+                if times == nil { times = [:] }
+                times?[end-offset] = row
+            }
+        }
         guard let mask = scores[end], data.last == UInt8(mask+1), attempts?[end] == nil,
-              let value = URLComponents(url:url,resolvingAgainstBaseURL:false)?.queryItems?.first(where:{$0.name == "moves"})?.value,
+              let value = items?.first(where:{$0.name == "moves"})?.value,
               value.utf8.count <= 512 else { return }
         let lines = value.components(separatedBy:"~").map { $0.components(separatedBy:",") }
         let set = puzzles(end)
@@ -79,7 +101,17 @@ struct Standing {
         var totals: [Int:[Int]] = [:]
         for (player,record) in [mine,theirs].enumerated() {
             for (day,mask) in record.scores where day <= today {
-                totals[Schedule.week(day),default:[0,0]][player] += mask.nonzeroBitCount
+                let opponent = player == 0 ? theirs : mine
+                var earned = mask.nonzeroBitCount
+                if let a = record.times?[day], let b = opponent.times?[day],
+                   a.count == 3, b.count == 3 {
+                    let shared = mask & (opponent.scores[day] ?? 0)
+                    for i in 0..<3 where shared & (1 << i) != 0 {
+                        // Equal or unavailable times preserve the original shared point.
+                        if b[i] > 0 && a[i] > b[i] { earned -= 1 }
+                    }
+                }
+                totals[Schedule.week(day),default:[0,0]][player] += earned
             }
         }
         points = totals.removeValue(forKey:week) ?? [0,0]
@@ -116,13 +148,27 @@ struct Round: Codable {
     var moves: [[String]]? = nil
     var step = 0
     var reviewing = false
+    var started: Date?
+    var times: [Int]?
+    mutating func startClock(now: Date = Date()) {
+        guard !reviewing, results.count < 3, started == nil, step == 0 else { return }
+        started = now
+    }
     var mask: Int { results.enumerated().reduce(0) { $0 | ($1.element ? 1 << $1.offset : 0) } }
-    mutating func play(_ move: String, puzzle: Tactic) {
+    mutating func play(_ move: String, puzzle: Tactic, now: Date = Date()) {
         guard results.count < 3, !reviewing, puzzle.steps[step].legal.contains(move) else { return }
         if moves == nil && results.isEmpty && step == 0 { moves = [[],[],[]] }
         moves?[results.count].append(move)
         let right = puzzle.steps[step].answers.contains(move)
         if right && step+1 < puzzle.steps.count { step += 1; return }
+        if let start = started {
+            let elapsed = now.timeIntervalSince(start)
+            if times == nil { times = [0,0,0] }
+            if elapsed > 0 && elapsed <= 90_000 {
+                times?[results.count] = max(1,Int((elapsed * 1000).rounded()))
+            }
+            started = nil
+        }
         results.append(right)
         step = 0
         reviewing = true

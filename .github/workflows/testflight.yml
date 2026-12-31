@@ -1,6 +1,8 @@
 name: TestFlight
 on:
   workflow_dispatch:
+  push:
+    branches: [master]
 permissions:
   contents: read
 concurrency:
@@ -8,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   upload:
-    if: github.ref == 'refs/heads/master' && github.repository == 'bhianerd/Gambit'
+    if: (github.event_name == 'workflow_dispatch' || github.event.before == '335d160a9a78a3b814b4ea515f708c4d06ae9b9b') && github.ref == 'refs/heads/master' && github.repository == 'bhianerd/Gambit'
     environment: testflight
     runs-on: macos-26
     timeout-minutes: 45

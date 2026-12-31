@@ -102,7 +102,11 @@ struct Board: View {
         .onAppear {
             busy = false
             practice = false
-            if round.reviewing { showAnswer(0) } else { load(round.step) }
+            if round.reviewing { showAnswer(0) } else {
+                load(round.step)
+                game.round.startClock()
+                game.save()
+            }
         }
         .onDisappear { playback?.cancel() }
         .sensoryFeedback(trigger:pulse) { _,_ in
@@ -146,7 +150,17 @@ struct Board: View {
             VStack(alignment:.leading,spacing:2) {
                 Text(reviewing && !busy ? (round.results.last == true ? "Solved" : "Review the line") : "\(side) to move")
                     .font(.title3.bold()).lineLimit(1).minimumScaleFactor(0.7)
-                Text(practice ? "Practice · Unscored" : "Daily tactics").foregroundStyle(muted).font(.subheadline)
+                Group {
+                    if practice {
+                        Text("Practice · Unscored")
+                    } else if let start = round.started {
+                        Label { Text(start,style:.timer).monospacedDigit() } icon: { Image(systemName:"stopwatch") }
+                    } else if let ms = round.times?[index], ms > 0 {
+                        Text(String(format:"%.3f s",Double(ms)/1000)).monospacedDigit()
+                    } else {
+                        Text("Daily tactics")
+                    }
+                }.foregroundStyle(muted).font(.subheadline)
             }
             Spacer()
             Label(String(puzzle.rating),systemImage:"chart.bar.fill").font(.subheadline.bold().monospacedDigit())
@@ -175,6 +189,7 @@ struct Board: View {
                     if game.done { game.playing = false }
                     else {
                         game.round.reviewing = false
+                        game.round.startClock()
                         game.save()
                         load(0)
                     }

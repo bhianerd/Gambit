@@ -87,6 +87,16 @@ struct Home: View {
         }.padding(.vertical,game.expanded ? 22 : 12).cardPanel()
         if !game.note.isEmpty { Text(game.note).font(.callout).foregroundStyle(lime) }
         if game.done {
+            if let a = game.match.mine.times?[game.today], let b = game.match.friend.times?[game.today],
+               let other = theirs {
+                ForEach(0..<3,id:\.self) { i in
+                    if (game.round.mask & other & (1 << i)) != 0 && a[i] > 0 && b[i] > 0 {
+                        let winner = a[i] == b[i] ? "Both +1" : (a[i] < b[i] ? "You +1" : "Friend +1")
+                        Text(String(format:"#%d  %.3fs vs %.3fs · %@",i+1,Double(a[i])/1000,Double(b[i])/1000,winner))
+                            .font(.caption.monospacedDigit()).foregroundStyle(lime)
+                    }
+                }
+            }
             Button(action:game.share) { Label("Share result",systemImage:"paperplane.fill") }.buttonStyle(Action())
             Text(theirs == nil ? "Send your result, then open your friend’s card when it arrives." : "That’s today’s three. See you tomorrow.")
                 .foregroundStyle(muted).font(.subheadline).multilineTextAlignment(.center)
@@ -124,7 +134,7 @@ struct Home: View {
                 }
             }.padding(.horizontal,6).padding(.bottom,6).cardPanel("Leaderboard")
             DisclosureGroup("How scoring works") {
-                Text("Send and open each other’s results. Finish all three to bank one point per solve, even solo. Most points wins the weekly title. Play through Friday, 11:59 PM Central. Points reset Saturday. Only shared days affect duel Elo and head-to-head wins. More solves wins the day. Ties award no win or title.")
+                Text("Send and open each other’s results. Finish all three to bank one weekly point per solve, even solo. When both solve a puzzle, only the faster player keeps that point. Equal or missing times give both a point. The clock runs from opening each puzzle until your final move, even if you leave. Speed never affects Elo or daily wins. Most points wins the weekly title. Play through Friday, 11:59 PM Central. Points reset Saturday. Only shared days affect duel Elo and head-to-head wins. More solves wins the day. Ties award no win or title.")
                     .font(.subheadline).foregroundStyle(muted).padding(.top,8)
             }
             Text("Tactics from Lichess · CC0").font(.caption).foregroundStyle(muted)
