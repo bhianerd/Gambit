@@ -8,7 +8,7 @@ options:
 settings:
   base:
     MARKETING_VERSION: "1.8.0"
-    CURRENT_PROJECT_VERSION: "12"
+    CURRENT_PROJECT_VERSION: "14"
     SWIFT_VERSION: "5.0"
     # Set your Apple team ID here (or pick it in Xcode > Signing & Capabilities)
     CODE_SIGN_STYLE: Automatic
