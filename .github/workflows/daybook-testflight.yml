@@ -87,6 +87,17 @@ jobs:
               else:
                   api("bundleIds", "POST", {"type": "bundleIds", "attributes": {"identifier": ident, "name": name, "platform": "IOS"}})
                   print(f"Registered bundle ID {ident}.")
+          # The iPhone app reads workouts from Health, so its App ID needs the HealthKit capability
+          # before the export's automatic signing can make a profile with it.
+          phone = api("bundleIds?filter[identifier]=" + urllib.parse.quote(os.environ["BUNDLE_ID"]))
+          phone = next(b for b in phone if b["attributes"]["identifier"] == os.environ["BUNDLE_ID"])
+          caps = api(f"bundleIds/{phone['id']}/bundleIdCapabilities") or []
+          if any(c["attributes"].get("capabilityType") == "HEALTHKIT" for c in caps):
+              print("HealthKit is on for the iPhone app.")
+          else:
+              api("bundleIdCapabilities", "POST", {"type": "bundleIdCapabilities", "attributes": {"capabilityType": "HEALTHKIT"},
+                  "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": phone["id"]}}}})
+              print("Turned on HealthKit for the iPhone app.")
           apps = api("apps?filter[bundleId]=" + urllib.parse.quote(os.environ["BUNDLE_ID"]))
           ready = bool(apps)
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
@@ -132,6 +143,7 @@ jobs:
             case "$1" in
               "$WIDGET_BUNDLE_ID") echo Widget/DaybookWidget.entitlements ;;
               "$WATCH_BUNDLE_ID") echo Watch/DaybookWatch.entitlements ;;
+              "$BUNDLE_ID") echo Phone/DaybookPhone.entitlements ;;
             esac
           }
           bundles=$(find "$app" -depth \( -name '*.appex' -o -name '*.app' \) -type d)
