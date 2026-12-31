@@ -67,7 +67,7 @@ jobs:
             -exportOptionsPlist build/ExportOptions.plist -exportPath build/export \
             -allowProvisioningUpdates -authenticationKeyPath "$ASC_KEY_PATH" \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
-      - name: Verify processing and assign internal testers
+      - name: Verify processing, then send to Internal and Friends
         run: |
           python3 -m venv "$RUNNER_TEMP/verify"
           "$RUNNER_TEMP/verify/bin/python" -m pip install 'PyJWT[crypto]>=2.8,<3' --quiet
